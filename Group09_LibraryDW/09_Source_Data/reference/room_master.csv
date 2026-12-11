@@ -1,0 +1,13 @@
+RoomNumber,Floor,Capacity,RoomType,HasProjector,HasWhiteboard,Computers
+R101,1,4,Group Study,0,1,0
+R102,1,4,Group Study,0,1,0
+R103,1,6,Group Study,1,1,0
+R104,1,2,Individual Pod,0,0,1
+R105,1,2,Individual Pod,0,0,1
+R106,1,1,Silent Carrel,0,0,0
+R201,2,8,Group Study,1,1,1
+R202,2,8,Media Room,1,1,4
+R203,2,6,Group Study,0,1,0
+R204,2,10,Seminar Room,1,1,1
+R301,3,20,Seminar Room,1,1,1
+R302,3,12,Training Lab,1,1,12

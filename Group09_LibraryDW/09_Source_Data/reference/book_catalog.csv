@@ -1,0 +1,153 @@
+ISBN,Title,BookCategory,SubjectDept
+978-4322252909,Modern Algorithms,Textbook,Computer Science
+978-5610336301,Handbook of Algorithms,Reference,Computer Science
+978-6404657140,Modern Data Mining,Textbook,Computer Science
+978-0172104724,Research Methods in Data Mining,Research Monograph,Computer Science
+978-0812317801,Practical Database Systems,Textbook,Computer Science
+978-3742617872,Handbook of Database Systems,Reference,Computer Science
+978-8675547996,Advanced Machine Learning,Textbook,Computer Science
+978-6239756311,Handbook of Machine Learning,Reference,Computer Science
+978-7691352845,Research Methods in Machine Learning,Research Monograph,Computer Science
+978-1356504852,Practical Operating Systems,Textbook,Computer Science
+978-0224418280,Handbook of Operating Systems,Reference,Computer Science
+978-8533098004,Research Methods in Operating Systems,Research Monograph,Computer Science
+978-6623720650,Principles of Computer Networks,Textbook,Computer Science
+978-0273806747,Handbook of Computer Networks,Reference,Computer Science
+978-0228900008,Research Methods in Computer Networks,Research Monograph,Computer Science
+978-3809214292,Foundations of Software Engineering,Textbook,Computer Science
+978-6923599863,Handbook of Software Engineering,Reference,Computer Science
+978-7197798598,Research Methods in Software Engineering,Research Monograph,Computer Science
+978-9119043112,Practical Data Warehousing,Textbook,Computer Science
+978-9548093633,Handbook of Data Warehousing,Reference,Computer Science
+978-5660966316,Research Methods in Data Warehousing,Research Monograph,Computer Science
+978-1908857726,Modern Cyber Security,Textbook,Computer Science
+978-1307712201,Foundations of Python Programming,Textbook,Computer Science
+978-2110899141,Handbook of Python Programming,Reference,Computer Science
+978-5791040588,Research Methods in Python Programming,Research Monograph,Computer Science
+978-3731431863,Modern Thermodynamics,Textbook,Engineering
+978-1802941164,Topics in Fluid Mechanics,Textbook,Engineering
+978-8497211393,Handbook of Fluid Mechanics,Reference,Engineering
+978-3200873328,Research Methods in Fluid Mechanics,Research Monograph,Engineering
+978-5765102726,Advanced Structural Analysis,Textbook,Engineering
+978-2727474378,Handbook of Structural Analysis,Reference,Engineering
+978-0679773380,Research Methods in Structural Analysis,Research Monograph,Engineering
+978-7860304209,Topics in Circuit Theory,Textbook,Engineering
+978-7117895830,Handbook of Circuit Theory,Reference,Engineering
+978-6137363698,Research Methods in Circuit Theory,Research Monograph,Engineering
+978-9973584846,Introduction to Control Systems,Textbook,Engineering
+978-9507146369,Handbook of Control Systems,Reference,Engineering
+978-3910613312,Research Methods in Control Systems,Research Monograph,Engineering
+978-8020167873,Applied Engineering Mathematics,Textbook,Engineering
+978-1087572020,Handbook of Engineering Mathematics,Reference,Engineering
+978-5132308902,Research Methods in Engineering Mathematics,Research Monograph,Engineering
+978-8016841931,Essential Materials Science,Textbook,Engineering
+978-9483397600,Research Methods in Materials Science,Research Monograph,Engineering
+978-3289757421,Advanced Surveying,Textbook,Engineering
+978-2319273362,Introduction to Power Systems,Textbook,Engineering
+978-4844069800,Research Methods in Power Systems,Research Monograph,Engineering
+978-0604139304,Topics in Hydraulics,Textbook,Engineering
+978-7905528942,Research Methods in Hydraulics,Research Monograph,Engineering
+978-0707688284,Principles of Accounting,Textbook,Business
+978-7771575540,Handbook of Accounting,Reference,Business
+978-2971717815,Topics in Marketing,Textbook,Business
+978-5256120135,Handbook of Marketing,Reference,Business
+978-4320119554,Applied Microeconomics,Textbook,Business
+978-5107707635,Applied Corporate Finance,Textbook,Business
+978-5169858995,Handbook of Corporate Finance,Reference,Business
+978-4857547815,Foundations of Business Statistics,Textbook,Business
+978-3064192389,Handbook of Business Statistics,Reference,Business
+978-0188980379,Introduction to Management,Textbook,Business
+978-9872926291,Handbook of Management,Reference,Business
+978-9545179153,Practical Entrepreneurship,Textbook,Business
+978-0534427079,Handbook of Entrepreneurship,Reference,Business
+978-0066560273,Principles of Supply Chain Management,Textbook,Business
+978-9624846737,Handbook of Supply Chain Management,Reference,Business
+978-1030014918,Foundations of Business Law,Textbook,Business
+978-4610053800,Research Methods in Business Law,Research Monograph,Business
+978-7036129171,Topics in Taxation,Textbook,Business
+978-5511824269,Handbook of Taxation,Reference,Business
+978-1140978059,Essential Anatomy,Textbook,Health Sciences
+978-1060832688,Topics in Physiology,Textbook,Health Sciences
+978-4316451348,Modern Pharmacology,Textbook,Health Sciences
+978-2321365503,Handbook of Pharmacology,Reference,Health Sciences
+978-8584824073,Research Methods in Pharmacology,Research Monograph,Health Sciences
+978-1424778484,Fundamentals of Public Health,Textbook,Health Sciences
+978-9001877829,Handbook of Public Health,Reference,Health Sciences
+978-9778984155,Research Methods in Public Health,Research Monograph,Health Sciences
+978-1357700086,Principles of Nursing Practice,Textbook,Health Sciences
+978-2971905911,Research Methods in Nursing Practice,Research Monograph,Health Sciences
+978-5553986918,Foundations of Epidemiology,Textbook,Health Sciences
+978-7017879575,Handbook of Epidemiology,Reference,Health Sciences
+978-1928446585,Research Methods in Epidemiology,Research Monograph,Health Sciences
+978-0428169975,Introduction to Biochemistry,Textbook,Health Sciences
+978-1227819563,Handbook of Biochemistry,Reference,Health Sciences
+978-6874220757,Research Methods in Biochemistry,Research Monograph,Health Sciences
+978-8728770630,Introduction to Nutrition,Textbook,Health Sciences
+978-6014969752,Handbook of Nutrition,Reference,Health Sciences
+978-4081365739,Applied Microbiology,Textbook,Health Sciences
+978-3349747920,Handbook of Microbiology,Reference,Health Sciences
+978-2270239039,Applied Clinical Medicine,Textbook,Health Sciences
+978-8405767840,Handbook of Clinical Medicine,Reference,Health Sciences
+978-2031923914,Research Methods in Clinical Medicine,Research Monograph,Health Sciences
+978-4325044654,Foundations of Pedagogy,Textbook,Education
+978-2299197573,Handbook of Pedagogy,Reference,Education
+978-6901786492,Research Methods in Pedagogy,Research Monograph,Education
+978-5505035224,Applied Curriculum Design,Textbook,Education
+978-5264536891,Handbook of Curriculum Design,Reference,Education
+978-0657848074,Introduction to Educational Psychology,Textbook,Education
+978-8322726916,Handbook of Educational Psychology,Reference,Education
+978-8496616013,Research Methods in Educational Psychology,Research Monograph,Education
+978-5502786572,Modern Assessment Methods,Textbook,Education
+978-5334885643,Handbook of Assessment Methods,Reference,Education
+978-3451426070,Research Methods in Assessment Methods,Research Monograph,Education
+978-5090717076,Topics in Classroom Management,Textbook,Education
+978-6686448446,Advanced Inclusive Education,Textbook,Education
+978-1269413755,Advanced Teaching Mathematics,Textbook,Education
+978-3429205066,Handbook of Teaching Mathematics,Reference,Education
+978-7282011453,Research Methods in Teaching Mathematics,Research Monograph,Education
+978-1525607456,Essential Early Childhood Learning,Textbook,Education
+978-9683526195,Research Methods in Early Childhood Learning,Research Monograph,Education
+978-3297360228,Topics in World History,Textbook,Arts & Humanities
+978-7869807484,Topics in Philosophy,Textbook,Arts & Humanities
+978-6635086499,Essential Linguistics,Textbook,Arts & Humanities
+978-3559484833,Handbook of Linguistics,Reference,Arts & Humanities
+978-2129015103,Research Methods in Linguistics,Research Monograph,Arts & Humanities
+978-7520043244,Introduction to African Literature,Textbook,Arts & Humanities
+978-4374917337,Handbook of African Literature,Reference,Arts & Humanities
+978-9441652412,Research Methods in African Literature,Research Monograph,Arts & Humanities
+978-9372301811,Topics in Media Studies,Textbook,Arts & Humanities
+978-9552910394,Handbook of Media Studies,Reference,Arts & Humanities
+978-7562164614,Research Methods in Media Studies,Research Monograph,Arts & Humanities
+978-3397001132,Essential Creative Writing,Textbook,Arts & Humanities
+978-8407860341,Research Methods in Creative Writing,Research Monograph,Arts & Humanities
+978-2022753393,Topics in Sociology,Textbook,Arts & Humanities
+978-5818806980,Handbook of Sociology,Reference,Arts & Humanities
+978-7922804585,Research Methods in Sociology,Research Monograph,Arts & Humanities
+978-3409049565,Foundations of Ethics,Textbook,Arts & Humanities
+978-4415711366,Research Methods in Ethics,Research Monograph,Arts & Humanities
+978-5576036642,The Silent River,Fiction,General
+978-6680218902,Hills of a Thousand Mornings,Fiction,General
+978-6292477664,A Quiet Harvest,Fiction,General
+978-1835058450,The Last Lantern,Fiction,General
+978-0198483653,Echoes of Kigali,Fiction,General
+978-7414368852,Paper Birds,Fiction,General
+978-9390708655,The Long Rains,Fiction,General
+978-1009858679,Shadows on the Lake,Fiction,General
+978-5667522028,City of Drums,Fiction,General
+978-9967606266,The Clockmaker's Daughter,Fiction,General
+978-5165472772,Salt and Sky,Fiction,General
+978-1126067098,The Orchard Letters,Fiction,General
+978-9107995689,Night Train to Huye,Fiction,General
+978-3877667797,Borrowed Time,Fiction,General
+978-5397982370,The Glass Garden,Fiction,General
+978-4946176985,Under the Mango Tree,Fiction,General
+978-5885485917,River of Stars,Fiction,General
+978-8702029981,The Ninth Door,Fiction,General
+978-7797179049,A House of Many Windows,Fiction,General
+978-8370260185,The Cartographer,Fiction,General
+978-3889328587,Oxford Dictionary of English,Reference,General
+978-5299158674,Atlas of the World,Reference,General
+978-8156077813,Encyclopaedia of Science,Reference,General
+978-1678517986,Statistical Tables,Reference,General
+978-1292854973,Citation Style Guide,Reference,General
+978-8648434122,Thesaurus of Synonyms,Reference,General

@@ -1,0 +1,10 @@
+2026-12-11 22:52:29,167 INFO    === batch 1  mode=full  cutoff=2026-10-31  db=library_dw.db
+2026-12-11 22:52:33,363 INFO    Extracted to staging: {'BOOK_LENDING': 9573, 'DIGITAL': 23540, 'ROOM_BOOKING': 10812} (+ 840 students, 152 catalogue books, 12 rooms)
+2026-12-11 22:52:33,905 INFO    Loans: 9573 raw -> 9091 clean
+2026-12-11 22:52:34,456 INFO    Digital: 23540 raw -> 22032 clean (imputed reading time on 3917 rows, averages {'Article': 40.5, 'E-book': 74.3, 'Journal': 74.8})
+2026-12-11 22:52:35,431 INFO    Rooms: 10812 raw -> 9959 clean (95 near duplicates)
+2026-12-11 22:52:35,520 INFO    DDL 07_security_rbac.sql   17 statements
+2026-12-11 22:52:35,605 INFO    dim_student: 845 new rows (0 SCD-2 changes)
+2026-12-11 22:52:36,472 INFO    Load stats: {'fact_book_loan_inserted': 9091, 'fact_book_loan_updated': 0, 'fact_digital_usage_inserted': 22032, 'fact_room_booking_inserted': 9959}
+2026-12-11 22:52:36,499 INFO    Post-load validation passed (FK integrity, uniqueness, keys, SCD consistency)
+2026-12-11 22:52:36,530 INFO    Batch 1 SUCCESS in 7.4s: extracted={'BOOK_LENDING': 9573, 'DIGITAL': 23540, 'ROOM_BOOKING': 10812} loaded=41082 rejected=33 warnings=992

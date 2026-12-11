@@ -1,0 +1,485 @@
+{
+ "ytd": [
+  {
+   "year_num": 2024,
+   "physical_loans": 3482,
+   "digital_downloads": 31178,
+   "downloads_per_loan": 9.0,
+   "loans_yoy_pct": null,
+   "downloads_yoy_pct": null
+  },
+  {
+   "year_num": 2025,
+   "physical_loans": 2963,
+   "digital_downloads": 43454,
+   "downloads_per_loan": 14.7,
+   "loans_yoy_pct": -14.9,
+   "downloads_yoy_pct": 39.4
+  },
+  {
+   "year_num": 2026,
+   "physical_loans": 2558,
+   "digital_downloads": 56732,
+   "downloads_per_loan": 22.2,
+   "loans_yoy_pct": -13.7,
+   "downloads_yoy_pct": 30.6
+  }
+ ],
+ "kpi25": [
+  {
+   "period": "previous_ytd",
+   "year_num": 2025,
+   "physical_loans": 2963,
+   "digital_downloads": 43454,
+   "room_bookings": 3358,
+   "room_hours": 7985.0,
+   "est_reading_hours": 7866.0
+  },
+  {
+   "period": "current_ytd",
+   "year_num": 2026,
+   "physical_loans": 2558,
+   "digital_downloads": 56732,
+   "room_bookings": 3601,
+   "room_hours": 8645.0,
+   "est_reading_hours": 10097.0
+  }
+ ],
+ "dept": [
+  {
+   "usage_rank": 1,
+   "department_name": "Engineering",
+   "loans": 2391,
+   "downloads": 33356,
+   "room_bookings": 2371,
+   "total_activity": 38118,
+   "share_pct": 24.6,
+   "registered_students": 214,
+   "activity_per_student": 178.1,
+   "per_student_rank": 6
+  },
+  {
+   "usage_rank": 2,
+   "department_name": "Computer Science",
+   "loans": 2011,
+   "downloads": 31339,
+   "room_bookings": 2053,
+   "total_activity": 35403,
+   "share_pct": 22.8,
+   "registered_students": 195,
+   "activity_per_student": 181.6,
+   "per_student_rank": 4
+  },
+  {
+   "usage_rank": 3,
+   "department_name": "Business",
+   "loans": 1695,
+   "downloads": 24273,
+   "room_bookings": 1788,
+   "total_activity": 27756,
+   "share_pct": 17.9,
+   "registered_students": 152,
+   "activity_per_student": 182.6,
+   "per_student_rank": 2
+  },
+  {
+   "usage_rank": 4,
+   "department_name": "Health Sciences",
+   "loans": 1200,
+   "downloads": 21091,
+   "room_bookings": 1309,
+   "total_activity": 23600,
+   "share_pct": 15.2,
+   "registered_students": 113,
+   "activity_per_student": 208.8,
+   "per_student_rank": 1
+  },
+  {
+   "usage_rank": 5,
+   "department_name": "Education",
+   "loans": 1175,
+   "downloads": 13107,
+   "room_bookings": 1199,
+   "total_activity": 15481,
+   "share_pct": 10.0,
+   "registered_students": 85,
+   "activity_per_student": 182.1,
+   "per_student_rank": 3
+  },
+  {
+   "usage_rank": 6,
+   "department_name": "Arts & Humanities",
+   "loans": 893,
+   "downloads": 12848,
+   "room_bookings": 881,
+   "total_activity": 14622,
+   "share_pct": 9.4,
+   "registered_students": 81,
+   "activity_per_student": 180.5,
+   "per_student_rank": 5
+  }
+ ],
+ "slots": [
+  {
+   "slot_label": "08:00-10:00",
+   "day_part": "Morning",
+   "bookings": 758,
+   "booked_hours": 1797.5,
+   "share_pct": 9.6,
+   "slot_rank": 6
+  },
+  {
+   "slot_label": "10:00-12:00",
+   "day_part": "Morning",
+   "bookings": 1607,
+   "booked_hours": 3839.5,
+   "share_pct": 20.4,
+   "slot_rank": 2
+  },
+  {
+   "slot_label": "12:00-14:00",
+   "day_part": "Afternoon",
+   "bookings": 1074,
+   "booked_hours": 2545.0,
+   "share_pct": 13.7,
+   "slot_rank": 4
+  },
+  {
+   "slot_label": "14:00-16:00",
+   "day_part": "Afternoon",
+   "bookings": 1974,
+   "booked_hours": 4703.0,
+   "share_pct": 25.1,
+   "slot_rank": 1
+  },
+  {
+   "slot_label": "16:00-18:00",
+   "day_part": "Evening",
+   "bookings": 1513,
+   "booked_hours": 3627.5,
+   "share_pct": 19.2,
+   "slot_rank": 3
+  },
+  {
+   "slot_label": "18:00-20:00",
+   "day_part": "Evening",
+   "bookings": 937,
+   "booked_hours": 2216.0,
+   "share_pct": 11.9,
+   "slot_rank": 5
+  }
+ ],
+ "rooms": [
+  {
+   "popularity_rank": 1,
+   "room_number": "R202",
+   "room_type": "Media Room",
+   "capacity": 8,
+   "has_projector": 1,
+   "computers": 4,
+   "bookings": 1590,
+   "booked_hours": 3840.5,
+   "utilisation_pct": 30.9,
+   "collaborative_pct": 40.0,
+   "avg_hours_per_booking": 2.42
+  },
+  {
+   "popularity_rank": 2,
+   "room_number": "R201",
+   "room_type": "Group Study",
+   "capacity": 8,
+   "has_projector": 1,
+   "computers": 1,
+   "bookings": 1471,
+   "booked_hours": 3511.5,
+   "utilisation_pct": 28.2,
+   "collaborative_pct": 39.8,
+   "avg_hours_per_booking": 2.39
+  },
+  {
+   "popularity_rank": 3,
+   "room_number": "R103",
+   "room_type": "Group Study",
+   "capacity": 6,
+   "has_projector": 1,
+   "computers": 0,
+   "bookings": 1241,
+   "booked_hours": 2977.0,
+   "utilisation_pct": 23.9,
+   "collaborative_pct": 41.1,
+   "avg_hours_per_booking": 2.4
+  },
+  {
+   "popularity_rank": 4,
+   "room_number": "R204",
+   "room_type": "Seminar Room",
+   "capacity": 10,
+   "has_projector": 1,
+   "computers": 1,
+   "bookings": 929,
+   "booked_hours": 2194.0,
+   "utilisation_pct": 17.6,
+   "collaborative_pct": 39.8,
+   "avg_hours_per_booking": 2.36
+  },
+  {
+   "popularity_rank": 5,
+   "room_number": "R302",
+   "room_type": "Training Lab",
+   "capacity": 12,
+   "has_projector": 1,
+   "computers": 12,
+   "bookings": 914,
+   "booked_hours": 2167.0,
+   "utilisation_pct": 17.4,
+   "collaborative_pct": 40.8,
+   "avg_hours_per_booking": 2.37
+  },
+  {
+   "popularity_rank": 6,
+   "room_number": "R101",
+   "room_type": "Group Study",
+   "capacity": 4,
+   "has_projector": 0,
+   "computers": 0,
+   "bookings": 767,
+   "booked_hours": 1811.5,
+   "utilisation_pct": 14.6,
+   "collaborative_pct": 37.0,
+   "avg_hours_per_booking": 2.36
+  },
+  {
+   "popularity_rank": 7,
+   "room_number": "R203",
+   "room_type": "Group Study",
+   "capacity": 6,
+   "has_projector": 0,
+   "computers": 0,
+   "bookings": 762,
+   "booked_hours": 1832.0,
+   "utilisation_pct": 14.7,
+   "collaborative_pct": 39.8,
+   "avg_hours_per_booking": 2.4
+  },
+  {
+   "popularity_rank": 8,
+   "room_number": "R102",
+   "room_type": "Group Study",
+   "capacity": 4,
+   "has_projector": 0,
+   "computers": 0,
+   "bookings": 670,
+   "booked_hours": 1624.0,
+   "utilisation_pct": 13.1,
+   "collaborative_pct": 40.6,
+   "avg_hours_per_booking": 2.42
+  },
+  {
+   "popularity_rank": 9,
+   "room_number": "R301",
+   "room_type": "Seminar Room",
+   "capacity": 20,
+   "has_projector": 1,
+   "computers": 1,
+   "bookings": 668,
+   "booked_hours": 1598.5,
+   "utilisation_pct": 12.8,
+   "collaborative_pct": 41.9,
+   "avg_hours_per_booking": 2.39
+  },
+  {
+   "popularity_rank": 10,
+   "room_number": "R104",
+   "room_type": "Individual Pod",
+   "capacity": 2,
+   "has_projector": 0,
+   "computers": 1,
+   "bookings": 602,
+   "booked_hours": 1426.5,
+   "utilisation_pct": 11.5,
+   "collaborative_pct": 41.5,
+   "avg_hours_per_booking": 2.37
+  },
+  {
+   "popularity_rank": 11,
+   "room_number": "R105",
+   "room_type": "Individual Pod",
+   "capacity": 2,
+   "has_projector": 0,
+   "computers": 1,
+   "bookings": 519,
+   "booked_hours": 1206.0,
+   "utilisation_pct": 9.7,
+   "collaborative_pct": 37.6,
+   "avg_hours_per_booking": 2.32
+  },
+  {
+   "popularity_rank": 12,
+   "room_number": "R106",
+   "room_type": "Silent Carrel",
+   "capacity": 1,
+   "has_projector": 0,
+   "computers": 0,
+   "bookings": 361,
+   "booked_hours": 837.5,
+   "utilisation_pct": 6.7,
+   "collaborative_pct": 40.4,
+   "avg_hours_per_booking": 2.32
+  }
+ ],
+ "ugpg": [
+  {
+   "student_level": "Undergraduate",
+   "students": 658,
+   "loans": 6528,
+   "loans_per_student": 9.92,
+   "avg_loan_days": 17.6,
+   "bookings": 6733,
+   "bookings_per_student": 10.23,
+   "avg_booking_hours": 2.39,
+   "collaborative_booking_pct": 40.3,
+   "downloads": 72636,
+   "downloads_per_student": 110.4,
+   "journal_share_pct": 23.9
+  },
+  {
+   "student_level": "Graduate",
+   "students": 182,
+   "loans": 2831,
+   "loans_per_student": 15.55,
+   "avg_loan_days": 21.9,
+   "bookings": 2868,
+   "bookings_per_student": 15.76,
+   "avg_booking_hours": 2.37,
+   "collaborative_booking_pct": 38.7,
+   "downloads": 28826,
+   "downloads_per_student": 158.4,
+   "journal_share_pct": 50.0
+  }
+ ],
+ "r_student": 0.87,
+ "r_dept": 0.43,
+ "dq": {
+  "BOOK_LENDING|ISBN without hyphen": [
+   359,
+   0
+  ],
+  "BOOK_LENDING|date values not in ISO 8601": [
+   1859,
+   0
+  ],
+  "BOOK_LENDING|distinct book category spellings": [
+   8,
+   4
+  ],
+  "BOOK_LENDING|distinct department spellings": [
+   25,
+   6
+  ],
+  "BOOK_LENDING|exact duplicate rows (same TransactionID)": [
+   140,
+   0
+  ],
+  "BOOK_LENDING|missing / NULL ReturnDate": [
+   1417,
+   1381
+  ],
+  "BOOK_LENDING|missing department": [
+   277,
+   0
+  ],
+  "BOOK_LENDING|rows": [
+   9573,
+   9365
+  ],
+  "DIGITAL|DownloadCount stored with thousands separator": [
+   5,
+   0
+  ],
+  "DIGITAL|distinct date formats": [
+   3,
+   1
+  ],
+  "DIGITAL|distinct faculty spellings": [
+   25,
+   6
+  ],
+  "DIGITAL|distinct resource type spellings": [
+   10,
+   3
+  ],
+  "DIGITAL|distinct user type spellings": [
+   11,
+   4
+  ],
+  "DIGITAL|exact duplicate rows": [
+   235,
+   0
+  ],
+  "DIGITAL|missing Duration_Minutes": [
+   4029,
+   3972
+  ],
+  "DIGITAL|rows": [
+   23540,
+   23286
+  ],
+  "ROOM_BOOKING|DurationHours not numeric": [
+   1097,
+   0
+  ],
+  "ROOM_BOOKING|dates not in ISO 8601": [
+   3196,
+   0
+  ],
+  "ROOM_BOOKING|distinct purpose spellings": [
+   11,
+   5
+  ],
+  "ROOM_BOOKING|distinct room number spellings": [
+   61,
+   12
+  ],
+  "ROOM_BOOKING|distinct time slot spellings": [
+   17,
+   9
+  ],
+  "ROOM_BOOKING|exact duplicate rows (same BookingID)": [
+   209,
+   0
+  ],
+  "ROOM_BOOKING|missing StudentID (walk-ins)": [
+   905,
+   893
+  ],
+  "ROOM_BOOKING|rows": [
+   10812,
+   10494
+  ]
+ },
+ "errors": {
+  "ERROR": 37,
+  "WARNING": 1022
+ },
+ "batches": [
+  {
+   "id": 1,
+   "mode": "FULL",
+   "status": "SUCCESS",
+   "loaded": 41082,
+   "rejected": 33
+  },
+  {
+   "id": 2,
+   "mode": "INCREMENTAL",
+   "status": "SUCCESS",
+   "loaded": 2063,
+   "rejected": 37
+  }
+ ],
+ "facts": {
+  "fact_book_loan": 9365,
+  "fact_digital_usage": 23286,
+  "fact_room_booking": 10494
+ }
+}

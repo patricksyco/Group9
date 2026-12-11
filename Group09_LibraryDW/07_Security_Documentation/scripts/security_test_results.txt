@@ -1,0 +1,78 @@
+SECURITY TEST RESULTS - Library DW (SQLite prototype, engine-level authorizer)
+==========================================================================================
+[PASS] lib_analyst  Analyst reads the usage cube (aggregate)
+        SQL: SELECT department_name, SUM(activity_count) FROM v_usage_cube GROUP BY department_name
+        expected ALLOWED, got ALLOWED: 7 rows; first: [('Arts & Humanities', 14622), ('Business', 27756)]
+
+[PASS] lib_analyst  Analyst sees students only in masked form
+        SQL: SELECT student_id_masked, student_level FROM dim_student WHERE student_key BETWEEN 1 AND 3
+        expected ALLOWED, got ALLOWED: 3 rows; first: [('STU-****-001', 'Graduate'), ('STU-****-002', 'Undergraduate')]
+
+[PASS] lib_analyst  Analyst tries to read real StudentIDs
+        SQL: SELECT * FROM sec_student_identity LIMIT 5
+        expected DENIED, got DENIED: lib_analyst (analyst): read of sec_student_identity
+
+[PASS] lib_analyst  Analyst tries a sub-query trick to reach StudentIDs
+        SQL: SELECT (SELECT student_id FROM sec_student_identity LIMIT 1) AS x FROM dim_date LIMIT 1
+        expected DENIED, got DENIED: lib_analyst (analyst): read of sec_student_identity
+
+[PASS] lib_analyst  Analyst tries to delete fact rows (read-only role)
+        SQL: DELETE FROM fact_book_loan WHERE loan_key = 1
+        expected DENIED, got DENIED: lib_analyst (analyst): write action 9 on fact_book_loan
+
+[PASS] lib_analyst  Analyst tries to read the audit log
+        SQL: SELECT * FROM sec_audit_log
+        expected DENIED, got DENIED: lib_analyst (analyst): read of sec_audit_log
+
+[PASS] director     Library Director (analyst role) reads executive KPIs
+        SQL: SELECT year_num, service_type, SUM(activity_count) FROM v_usage_cube GROUP BY year_num, service_type
+        expected ALLOWED, got ALLOWED: 9 rows; first: [(2024, 'Digital Download', 33252), (2024, 'Physical Loan', 3649)]
+
+[PASS] head_cs      CS head reads own department usage (row-level filtered view)
+        SQL: SELECT department_name, service_type, SUM(activity_count) FROM my_usage_cube GROUP BY department_name, service_type
+        expected ALLOWED, got ALLOWED: 3 rows; first: [('Computer Science', 'Digital Download', 31339), ('Computer Science', 'Physical Loan', 2011)]
+
+[PASS] head_cs      CS head tries to read the whole fact table
+        SQL: SELECT COUNT(*) FROM fact_book_loan
+        expected DENIED, got DENIED: head_cs (dept_head) may not query fact_book_loan
+
+[PASS] head_cs      CS head tries the unfiltered cube view
+        SQL: SELECT department_name, COUNT(*) FROM v_usage_cube GROUP BY department_name
+        expected DENIED, got DENIED: head_cs (dept_head) may not query v_usage_cube
+
+[PASS] head_eng     Engineering head reads own loans (masked student ids)
+        SQL: SELECT department_name, COUNT(*), MIN(student_id_masked) FROM my_loan_detail GROUP BY department_name
+        expected ALLOWED, got ALLOWED: 1 rows; first: [('Engineering', 2391, 'STU-****-002')]
+
+[PASS] dw_admin     Admin reads identity table
+        SQL: SELECT COUNT(*) FROM sec_student_identity
+        expected ALLOWED, got ALLOWED: 1 rows; first: [(845,)]
+
+[PASS] dw_admin     Admin reads the audit log
+        SQL: SELECT action, outcome, COUNT(*) FROM sec_audit_log GROUP BY action, outcome
+        expected ALLOWED, got ALLOWED: 4 rows; first: [('DENIED', 'DENIED', 6), ('ETL', 'ALLOWED', 2)]
+
+[PASS] dw_admin     reveal_student(1) - unmask a pseudonymised student
+        expected ALLOWED, got ALLOWED: student_key 1 -> STU-****001 (shown masked here)
+
+[PASS] lib_analyst  reveal_student(1) - unmask a pseudonymised student
+        expected DENIED, got DENIED: only admin may reveal student identities
+
+[PASS] intruder     unknown user cannot open a session (LOGIN DENIED audited)
+
+RESULT: 16/16 scenarios behaved as the policy requires
+
+LAST 12 AUDIT LOG ENTRIES (sec_audit_log)
+------------------------------------------------------------------------------------------
+33 | 2026-12-11 22:52:56 | intruder |  | LOGIN | DENIED |  | 
+32 | 2026-12-11 22:52:56 | lib_analyst | analyst | DENIED | DENIED | 0 | reveal 1
+31 | 2026-12-11 22:52:56 | lib_analyst | analyst | LOGIN | ALLOWED |  | 
+30 | 2026-12-11 22:52:56 | dw_admin | admin | REVEAL | ALLOWED | 1 | student_key=1
+29 | 2026-12-11 22:52:56 | dw_admin | admin | LOGIN | ALLOWED |  | 
+28 | 2026-12-11 22:52:56 | dw_admin | admin | QUERY | ALLOWED | 4 | SELECT action, outcome, COUNT(*) FROM sec_audit_log GROUP BY
+27 | 2026-12-11 22:52:56 | dw_admin | admin | LOGIN | ALLOWED |  | 
+26 | 2026-12-11 22:52:56 | dw_admin | admin | QUERY | ALLOWED | 1 | SELECT COUNT(*) FROM sec_student_identity
+25 | 2026-12-11 22:52:56 | dw_admin | admin | LOGIN | ALLOWED |  | 
+24 | 2026-12-11 22:52:56 | head_eng | dept_head | QUERY | ALLOWED | 1 | SELECT department_name, COUNT(*), MIN(student_id_masked) FRO
+23 | 2026-12-11 22:52:56 | head_eng | dept_head | LOGIN | ALLOWED |  | 
+22 | 2026-12-11 22:52:56 | head_cs | dept_head | DENIED | DENIED | 0 | SELECT department_name, COUNT(*) FROM v_usage_cube GROUP BY 

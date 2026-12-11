@@ -1,0 +1,13 @@
+# secrets and private backups - never commit
+**/backup.key
+**/backups/
+**/restored_library_dw.db
+# build noise
+__pycache__/
+build_tools/node_modules/
+build_tools/_*.html
+*.tmp.pdf
+
+# Word temp files
+build_tools/figures/_*.html
+~$*

@@ -1,0 +1,841 @@
+StudentID,Department,Level,IntakeYear
+STU-2020-001,Health Sciences,Graduate,2020
+STU-2020-002,Engineering,Undergraduate,2020
+STU-2020-003,Engineering,Undergraduate,2020
+STU-2020-004,Business,Graduate,2020
+STU-2020-005,Engineering,Undergraduate,2020
+STU-2020-006,Computer Science,Undergraduate,2020
+STU-2020-007,Health Sciences,Undergraduate,2020
+STU-2020-008,Business,Undergraduate,2020
+STU-2020-009,Engineering,Undergraduate,2020
+STU-2020-010,Health Sciences,Undergraduate,2020
+STU-2020-011,Engineering,Undergraduate,2020
+STU-2020-012,Education,Graduate,2020
+STU-2020-013,Computer Science,Graduate,2020
+STU-2020-014,Education,Undergraduate,2020
+STU-2020-015,Arts & Humanities,Graduate,2020
+STU-2020-016,Engineering,Undergraduate,2020
+STU-2020-017,Engineering,Undergraduate,2020
+STU-2020-018,Education,Undergraduate,2020
+STU-2020-019,Computer Science,Undergraduate,2020
+STU-2020-020,Computer Science,Undergraduate,2020
+STU-2020-021,Business,Undergraduate,2020
+STU-2020-022,Computer Science,Undergraduate,2020
+STU-2020-023,Engineering,Undergraduate,2020
+STU-2020-024,Arts & Humanities,Undergraduate,2020
+STU-2020-025,Engineering,Undergraduate,2020
+STU-2020-026,Business,Undergraduate,2020
+STU-2020-027,Health Sciences,Undergraduate,2020
+STU-2020-028,Arts & Humanities,Undergraduate,2020
+STU-2020-029,Engineering,Undergraduate,2020
+STU-2020-030,Computer Science,Graduate,2020
+STU-2020-031,Business,Undergraduate,2020
+STU-2020-032,Arts & Humanities,Undergraduate,2020
+STU-2020-033,Business,Graduate,2020
+STU-2020-034,Education,Undergraduate,2020
+STU-2020-035,Education,Undergraduate,2020
+STU-2020-036,Computer Science,Undergraduate,2020
+STU-2020-037,Business,Graduate,2020
+STU-2020-038,Business,Undergraduate,2020
+STU-2020-039,Engineering,Undergraduate,2020
+STU-2020-040,Computer Science,Undergraduate,2020
+STU-2020-041,Engineering,Undergraduate,2020
+STU-2020-042,Education,Undergraduate,2020
+STU-2020-043,Health Sciences,Undergraduate,2020
+STU-2020-044,Business,Undergraduate,2020
+STU-2020-045,Engineering,Undergraduate,2020
+STU-2020-046,Computer Science,Undergraduate,2020
+STU-2020-047,Education,Undergraduate,2020
+STU-2020-048,Health Sciences,Undergraduate,2020
+STU-2020-049,Education,Graduate,2020
+STU-2020-050,Business,Undergraduate,2020
+STU-2020-051,Engineering,Undergraduate,2020
+STU-2020-052,Business,Undergraduate,2020
+STU-2020-053,Computer Science,Undergraduate,2020
+STU-2020-054,Health Sciences,Undergraduate,2020
+STU-2020-055,Business,Undergraduate,2020
+STU-2020-056,Arts & Humanities,Graduate,2020
+STU-2020-057,Computer Science,Undergraduate,2020
+STU-2020-058,Engineering,Undergraduate,2020
+STU-2020-059,Computer Science,Undergraduate,2020
+STU-2020-060,Education,Undergraduate,2020
+STU-2020-061,Health Sciences,Graduate,2020
+STU-2020-062,Health Sciences,Undergraduate,2020
+STU-2020-063,Arts & Humanities,Undergraduate,2020
+STU-2020-064,Engineering,Undergraduate,2020
+STU-2020-065,Business,Undergraduate,2020
+STU-2020-066,Business,Graduate,2020
+STU-2020-067,Business,Undergraduate,2020
+STU-2020-068,Engineering,Graduate,2020
+STU-2020-069,Engineering,Undergraduate,2020
+STU-2020-070,Business,Undergraduate,2020
+STU-2020-071,Engineering,Undergraduate,2020
+STU-2020-072,Engineering,Undergraduate,2020
+STU-2020-073,Computer Science,Undergraduate,2020
+STU-2020-074,Health Sciences,Undergraduate,2020
+STU-2020-075,Education,Graduate,2020
+STU-2020-076,Computer Science,Graduate,2020
+STU-2020-077,Arts & Humanities,Undergraduate,2020
+STU-2020-078,Arts & Humanities,Undergraduate,2020
+STU-2020-079,Business,Undergraduate,2020
+STU-2020-080,Engineering,Graduate,2020
+STU-2020-081,Computer Science,Undergraduate,2020
+STU-2020-082,Education,Undergraduate,2020
+STU-2020-083,Business,Graduate,2020
+STU-2020-084,Computer Science,Undergraduate,2020
+STU-2020-085,Business,Undergraduate,2020
+STU-2020-086,Business,Graduate,2020
+STU-2020-087,Business,Graduate,2020
+STU-2020-088,Business,Undergraduate,2020
+STU-2020-089,Health Sciences,Undergraduate,2020
+STU-2020-090,Computer Science,Undergraduate,2020
+STU-2020-091,Engineering,Undergraduate,2020
+STU-2020-092,Computer Science,Undergraduate,2020
+STU-2020-093,Business,Graduate,2020
+STU-2020-094,Engineering,Graduate,2020
+STU-2020-095,Arts & Humanities,Undergraduate,2020
+STU-2020-096,Computer Science,Undergraduate,2020
+STU-2020-097,Engineering,Undergraduate,2020
+STU-2020-098,Health Sciences,Undergraduate,2020
+STU-2020-099,Arts & Humanities,Graduate,2020
+STU-2020-100,Engineering,Undergraduate,2020
+STU-2020-101,Health Sciences,Undergraduate,2020
+STU-2020-102,Engineering,Undergraduate,2020
+STU-2020-103,Business,Undergraduate,2020
+STU-2020-104,Education,Graduate,2020
+STU-2020-105,Computer Science,Undergraduate,2020
+STU-2020-106,Computer Science,Undergraduate,2020
+STU-2020-107,Engineering,Graduate,2020
+STU-2020-108,Education,Graduate,2020
+STU-2020-109,Business,Undergraduate,2020
+STU-2020-110,Business,Undergraduate,2020
+STU-2020-111,Education,Undergraduate,2020
+STU-2020-112,Health Sciences,Graduate,2020
+STU-2020-113,Computer Science,Graduate,2020
+STU-2020-114,Engineering,Undergraduate,2020
+STU-2020-115,Business,Undergraduate,2020
+STU-2020-116,Business,Undergraduate,2020
+STU-2020-117,Engineering,Undergraduate,2020
+STU-2020-118,Engineering,Undergraduate,2020
+STU-2020-119,Health Sciences,Undergraduate,2020
+STU-2020-120,Arts & Humanities,Undergraduate,2020
+STU-2020-121,Engineering,Undergraduate,2020
+STU-2020-122,Computer Science,Undergraduate,2020
+STU-2020-123,Engineering,Graduate,2020
+STU-2020-124,Health Sciences,Graduate,2020
+STU-2020-125,Business,Undergraduate,2020
+STU-2020-126,Engineering,Undergraduate,2020
+STU-2020-127,Engineering,Graduate,2020
+STU-2020-128,Health Sciences,Undergraduate,2020
+STU-2020-129,Business,Undergraduate,2020
+STU-2020-130,Health Sciences,Undergraduate,2020
+STU-2020-131,Computer Science,Graduate,2020
+STU-2020-132,Business,Graduate,2020
+STU-2020-133,Computer Science,Undergraduate,2020
+STU-2020-134,Computer Science,Graduate,2020
+STU-2020-135,Computer Science,Undergraduate,2020
+STU-2020-136,Business,Undergraduate,2020
+STU-2020-137,Engineering,Undergraduate,2020
+STU-2020-138,Computer Science,Graduate,2020
+STU-2020-139,Arts & Humanities,Undergraduate,2020
+STU-2020-140,Health Sciences,Graduate,2020
+STU-2021-001,Health Sciences,Undergraduate,2021
+STU-2021-002,Engineering,Undergraduate,2021
+STU-2021-003,Engineering,Undergraduate,2021
+STU-2021-004,Computer Science,Undergraduate,2021
+STU-2021-005,Engineering,Undergraduate,2021
+STU-2021-006,Computer Science,Undergraduate,2021
+STU-2021-007,Health Sciences,Undergraduate,2021
+STU-2021-008,Computer Science,Undergraduate,2021
+STU-2021-009,Health Sciences,Undergraduate,2021
+STU-2021-010,Engineering,Undergraduate,2021
+STU-2021-011,Computer Science,Undergraduate,2021
+STU-2021-012,Business,Undergraduate,2021
+STU-2021-013,Health Sciences,Undergraduate,2021
+STU-2021-014,Engineering,Graduate,2021
+STU-2021-015,Computer Science,Undergraduate,2021
+STU-2021-016,Engineering,Undergraduate,2021
+STU-2021-017,Health Sciences,Graduate,2021
+STU-2021-018,Computer Science,Undergraduate,2021
+STU-2021-019,Education,Undergraduate,2021
+STU-2021-020,Business,Undergraduate,2021
+STU-2021-021,Engineering,Undergraduate,2021
+STU-2021-022,Arts & Humanities,Undergraduate,2021
+STU-2021-023,Engineering,Undergraduate,2021
+STU-2021-024,Computer Science,Undergraduate,2021
+STU-2021-025,Arts & Humanities,Undergraduate,2021
+STU-2021-026,Education,Undergraduate,2021
+STU-2021-027,Computer Science,Undergraduate,2021
+STU-2021-028,Education,Graduate,2021
+STU-2021-029,Engineering,Undergraduate,2021
+STU-2021-030,Education,Graduate,2021
+STU-2021-031,Computer Science,Undergraduate,2021
+STU-2021-032,Business,Graduate,2021
+STU-2021-033,Business,Undergraduate,2021
+STU-2021-034,Computer Science,Undergraduate,2021
+STU-2021-035,Computer Science,Graduate,2021
+STU-2021-036,Education,Undergraduate,2021
+STU-2021-037,Health Sciences,Undergraduate,2021
+STU-2021-038,Health Sciences,Undergraduate,2021
+STU-2021-039,Health Sciences,Undergraduate,2021
+STU-2021-040,Computer Science,Undergraduate,2021
+STU-2021-041,Computer Science,Undergraduate,2021
+STU-2021-042,Engineering,Graduate,2021
+STU-2021-043,Engineering,Undergraduate,2021
+STU-2021-044,Computer Science,Graduate,2021
+STU-2021-045,Engineering,Undergraduate,2021
+STU-2021-046,Engineering,Undergraduate,2021
+STU-2021-047,Health Sciences,Undergraduate,2021
+STU-2021-048,Education,Undergraduate,2021
+STU-2021-049,Engineering,Undergraduate,2021
+STU-2021-050,Computer Science,Graduate,2021
+STU-2021-051,Arts & Humanities,Undergraduate,2021
+STU-2021-052,Education,Undergraduate,2021
+STU-2021-053,Health Sciences,Undergraduate,2021
+STU-2021-054,Business,Undergraduate,2021
+STU-2021-055,Business,Undergraduate,2021
+STU-2021-056,Arts & Humanities,Undergraduate,2021
+STU-2021-057,Computer Science,Undergraduate,2021
+STU-2021-058,Education,Undergraduate,2021
+STU-2021-059,Education,Undergraduate,2021
+STU-2021-060,Arts & Humanities,Undergraduate,2021
+STU-2021-061,Engineering,Undergraduate,2021
+STU-2021-062,Health Sciences,Undergraduate,2021
+STU-2021-063,Engineering,Undergraduate,2021
+STU-2021-064,Engineering,Undergraduate,2021
+STU-2021-065,Health Sciences,Undergraduate,2021
+STU-2021-066,Arts & Humanities,Graduate,2021
+STU-2021-067,Computer Science,Undergraduate,2021
+STU-2021-068,Education,Graduate,2021
+STU-2021-069,Health Sciences,Undergraduate,2021
+STU-2021-070,Business,Graduate,2021
+STU-2021-071,Arts & Humanities,Undergraduate,2021
+STU-2021-072,Health Sciences,Undergraduate,2021
+STU-2021-073,Computer Science,Graduate,2021
+STU-2021-074,Education,Undergraduate,2021
+STU-2021-075,Arts & Humanities,Graduate,2021
+STU-2021-076,Business,Undergraduate,2021
+STU-2021-077,Education,Graduate,2021
+STU-2021-078,Business,Undergraduate,2021
+STU-2021-079,Health Sciences,Graduate,2021
+STU-2021-080,Engineering,Graduate,2021
+STU-2021-081,Business,Undergraduate,2021
+STU-2021-082,Health Sciences,Undergraduate,2021
+STU-2021-083,Computer Science,Undergraduate,2021
+STU-2021-084,Education,Undergraduate,2021
+STU-2021-085,Arts & Humanities,Undergraduate,2021
+STU-2021-086,Engineering,Undergraduate,2021
+STU-2021-087,Computer Science,Undergraduate,2021
+STU-2021-088,Education,Undergraduate,2021
+STU-2021-089,Health Sciences,Undergraduate,2021
+STU-2021-090,Health Sciences,Undergraduate,2021
+STU-2021-091,Health Sciences,Undergraduate,2021
+STU-2021-092,Computer Science,Undergraduate,2021
+STU-2021-093,Business,Undergraduate,2021
+STU-2021-094,Computer Science,Undergraduate,2021
+STU-2021-095,Education,Undergraduate,2021
+STU-2021-096,Engineering,Undergraduate,2021
+STU-2021-097,Arts & Humanities,Undergraduate,2021
+STU-2021-098,Business,Undergraduate,2021
+STU-2021-099,Arts & Humanities,Undergraduate,2021
+STU-2021-100,Education,Graduate,2021
+STU-2021-101,Computer Science,Undergraduate,2021
+STU-2021-102,Education,Undergraduate,2021
+STU-2021-103,Engineering,Undergraduate,2021
+STU-2021-104,Computer Science,Undergraduate,2021
+STU-2021-105,Business,Undergraduate,2021
+STU-2021-106,Business,Graduate,2021
+STU-2021-107,Business,Undergraduate,2021
+STU-2021-108,Business,Undergraduate,2021
+STU-2021-109,Computer Science,Undergraduate,2021
+STU-2021-110,Computer Science,Undergraduate,2021
+STU-2021-111,Computer Science,Undergraduate,2021
+STU-2021-112,Engineering,Graduate,2021
+STU-2021-113,Engineering,Undergraduate,2021
+STU-2021-114,Business,Undergraduate,2021
+STU-2021-115,Business,Graduate,2021
+STU-2021-116,Business,Undergraduate,2021
+STU-2021-117,Computer Science,Undergraduate,2021
+STU-2021-118,Computer Science,Undergraduate,2021
+STU-2021-119,Health Sciences,Graduate,2021
+STU-2021-120,Health Sciences,Graduate,2021
+STU-2021-121,Engineering,Undergraduate,2021
+STU-2021-122,Computer Science,Undergraduate,2021
+STU-2021-123,Engineering,Undergraduate,2021
+STU-2021-124,Engineering,Undergraduate,2021
+STU-2021-125,Computer Science,Undergraduate,2021
+STU-2021-126,Business,Undergraduate,2021
+STU-2021-127,Computer Science,Undergraduate,2021
+STU-2021-128,Computer Science,Undergraduate,2021
+STU-2021-129,Engineering,Undergraduate,2021
+STU-2021-130,Computer Science,Undergraduate,2021
+STU-2021-131,Computer Science,Graduate,2021
+STU-2021-132,Health Sciences,Undergraduate,2021
+STU-2021-133,Education,Undergraduate,2021
+STU-2021-134,Business,Graduate,2021
+STU-2021-135,Engineering,Undergraduate,2021
+STU-2021-136,Business,Undergraduate,2021
+STU-2021-137,Engineering,Undergraduate,2021
+STU-2021-138,Business,Graduate,2021
+STU-2021-139,Health Sciences,Undergraduate,2021
+STU-2021-140,Engineering,Undergraduate,2021
+STU-2022-001,Health Sciences,Undergraduate,2022
+STU-2022-002,Engineering,Undergraduate,2022
+STU-2022-003,Education,Undergraduate,2022
+STU-2022-004,Health Sciences,Undergraduate,2022
+STU-2022-005,Engineering,Undergraduate,2022
+STU-2022-006,Health Sciences,Undergraduate,2022
+STU-2022-007,Engineering,Undergraduate,2022
+STU-2022-008,Engineering,Undergraduate,2022
+STU-2022-009,Education,Undergraduate,2022
+STU-2022-010,Engineering,Undergraduate,2022
+STU-2022-011,Engineering,Graduate,2022
+STU-2022-012,Business,Undergraduate,2022
+STU-2022-013,Health Sciences,Graduate,2022
+STU-2022-014,Computer Science,Undergraduate,2022
+STU-2022-015,Engineering,Undergraduate,2022
+STU-2022-016,Computer Science,Graduate,2022
+STU-2022-017,Engineering,Undergraduate,2022
+STU-2022-018,Engineering,Undergraduate,2022
+STU-2022-019,Business,Graduate,2022
+STU-2022-020,Engineering,Undergraduate,2022
+STU-2022-021,Business,Undergraduate,2022
+STU-2022-022,Business,Undergraduate,2022
+STU-2022-023,Education,Undergraduate,2022
+STU-2022-024,Education,Undergraduate,2022
+STU-2022-025,Health Sciences,Graduate,2022
+STU-2022-026,Health Sciences,Graduate,2022
+STU-2022-027,Engineering,Undergraduate,2022
+STU-2022-028,Business,Undergraduate,2022
+STU-2022-029,Arts & Humanities,Graduate,2022
+STU-2022-030,Engineering,Undergraduate,2022
+STU-2022-031,Engineering,Undergraduate,2022
+STU-2022-032,Business,Undergraduate,2022
+STU-2022-033,Engineering,Undergraduate,2022
+STU-2022-034,Business,Undergraduate,2022
+STU-2022-035,Computer Science,Undergraduate,2022
+STU-2022-036,Business,Undergraduate,2022
+STU-2022-037,Computer Science,Undergraduate,2022
+STU-2022-038,Computer Science,Undergraduate,2022
+STU-2022-039,Health Sciences,Undergraduate,2022
+STU-2022-040,Computer Science,Graduate,2022
+STU-2022-041,Arts & Humanities,Undergraduate,2022
+STU-2022-042,Computer Science,Undergraduate,2022
+STU-2022-043,Computer Science,Undergraduate,2022
+STU-2022-044,Engineering,Graduate,2022
+STU-2022-045,Engineering,Undergraduate,2022
+STU-2022-046,Computer Science,Undergraduate,2022
+STU-2022-047,Computer Science,Undergraduate,2022
+STU-2022-048,Engineering,Undergraduate,2022
+STU-2022-049,Business,Undergraduate,2022
+STU-2022-050,Arts & Humanities,Graduate,2022
+STU-2022-051,Computer Science,Graduate,2022
+STU-2022-052,Health Sciences,Graduate,2022
+STU-2022-053,Business,Undergraduate,2022
+STU-2022-054,Computer Science,Undergraduate,2022
+STU-2022-055,Health Sciences,Undergraduate,2022
+STU-2022-056,Engineering,Undergraduate,2022
+STU-2022-057,Health Sciences,Undergraduate,2022
+STU-2022-058,Business,Graduate,2022
+STU-2022-059,Engineering,Undergraduate,2022
+STU-2022-060,Computer Science,Undergraduate,2022
+STU-2022-061,Engineering,Undergraduate,2022
+STU-2022-062,Arts & Humanities,Graduate,2022
+STU-2022-063,Engineering,Undergraduate,2022
+STU-2022-064,Arts & Humanities,Undergraduate,2022
+STU-2022-065,Business,Undergraduate,2022
+STU-2022-066,Engineering,Graduate,2022
+STU-2022-067,Engineering,Undergraduate,2022
+STU-2022-068,Health Sciences,Undergraduate,2022
+STU-2022-069,Computer Science,Graduate,2022
+STU-2022-070,Engineering,Undergraduate,2022
+STU-2022-071,Business,Undergraduate,2022
+STU-2022-072,Computer Science,Undergraduate,2022
+STU-2022-073,Engineering,Undergraduate,2022
+STU-2022-074,Engineering,Undergraduate,2022
+STU-2022-075,Engineering,Undergraduate,2022
+STU-2022-076,Engineering,Undergraduate,2022
+STU-2022-077,Business,Undergraduate,2022
+STU-2022-078,Engineering,Undergraduate,2022
+STU-2022-079,Computer Science,Undergraduate,2022
+STU-2022-080,Business,Graduate,2022
+STU-2022-081,Computer Science,Graduate,2022
+STU-2022-082,Arts & Humanities,Undergraduate,2022
+STU-2022-083,Computer Science,Undergraduate,2022
+STU-2022-084,Arts & Humanities,Undergraduate,2022
+STU-2022-085,Computer Science,Undergraduate,2022
+STU-2022-086,Computer Science,Undergraduate,2022
+STU-2022-087,Engineering,Undergraduate,2022
+STU-2022-088,Education,Undergraduate,2022
+STU-2022-089,Engineering,Graduate,2022
+STU-2022-090,Computer Science,Undergraduate,2022
+STU-2022-091,Education,Undergraduate,2022
+STU-2022-092,Business,Undergraduate,2022
+STU-2022-093,Health Sciences,Graduate,2022
+STU-2022-094,Business,Undergraduate,2022
+STU-2022-095,Engineering,Undergraduate,2022
+STU-2022-096,Business,Graduate,2022
+STU-2022-097,Computer Science,Graduate,2022
+STU-2022-098,Business,Undergraduate,2022
+STU-2022-099,Arts & Humanities,Undergraduate,2022
+STU-2022-100,Business,Undergraduate,2022
+STU-2022-101,Engineering,Graduate,2022
+STU-2022-102,Computer Science,Undergraduate,2022
+STU-2022-103,Education,Undergraduate,2022
+STU-2022-104,Engineering,Graduate,2022
+STU-2022-105,Engineering,Undergraduate,2022
+STU-2022-106,Engineering,Undergraduate,2022
+STU-2022-107,Education,Undergraduate,2022
+STU-2022-108,Engineering,Graduate,2022
+STU-2022-109,Arts & Humanities,Undergraduate,2022
+STU-2022-110,Engineering,Undergraduate,2022
+STU-2022-111,Business,Graduate,2022
+STU-2022-112,Engineering,Graduate,2022
+STU-2022-113,Engineering,Undergraduate,2022
+STU-2022-114,Engineering,Undergraduate,2022
+STU-2022-115,Business,Graduate,2022
+STU-2022-116,Arts & Humanities,Undergraduate,2022
+STU-2022-117,Engineering,Undergraduate,2022
+STU-2022-118,Computer Science,Undergraduate,2022
+STU-2022-119,Computer Science,Undergraduate,2022
+STU-2022-120,Engineering,Graduate,2022
+STU-2022-121,Engineering,Undergraduate,2022
+STU-2022-122,Computer Science,Undergraduate,2022
+STU-2022-123,Computer Science,Undergraduate,2022
+STU-2022-124,Computer Science,Undergraduate,2022
+STU-2022-125,Engineering,Undergraduate,2022
+STU-2022-126,Health Sciences,Undergraduate,2022
+STU-2022-127,Arts & Humanities,Undergraduate,2022
+STU-2022-128,Engineering,Undergraduate,2022
+STU-2022-129,Health Sciences,Undergraduate,2022
+STU-2022-130,Health Sciences,Undergraduate,2022
+STU-2022-131,Computer Science,Undergraduate,2022
+STU-2022-132,Engineering,Undergraduate,2022
+STU-2022-133,Health Sciences,Undergraduate,2022
+STU-2022-134,Computer Science,Undergraduate,2022
+STU-2022-135,Health Sciences,Graduate,2022
+STU-2022-136,Computer Science,Undergraduate,2022
+STU-2022-137,Education,Undergraduate,2022
+STU-2022-138,Computer Science,Undergraduate,2022
+STU-2022-139,Education,Undergraduate,2022
+STU-2022-140,Computer Science,Undergraduate,2022
+STU-2023-001,Education,Graduate,2023
+STU-2023-002,Engineering,Undergraduate,2023
+STU-2023-003,Business,Undergraduate,2023
+STU-2023-004,Engineering,Undergraduate,2023
+STU-2023-005,Education,Graduate,2023
+STU-2023-006,Computer Science,Undergraduate,2023
+STU-2023-007,Engineering,Undergraduate,2023
+STU-2023-008,Education,Undergraduate,2023
+STU-2023-009,Education,Graduate,2023
+STU-2023-010,Engineering,Undergraduate,2023
+STU-2023-011,Engineering,Undergraduate,2023
+STU-2023-012,Arts & Humanities,Graduate,2023
+STU-2023-013,Engineering,Undergraduate,2023
+STU-2023-014,Computer Science,Graduate,2023
+STU-2023-015,Computer Science,Undergraduate,2023
+STU-2023-016,Health Sciences,Undergraduate,2023
+STU-2023-017,Business,Graduate,2023
+STU-2023-018,Arts & Humanities,Graduate,2023
+STU-2023-019,Education,Undergraduate,2023
+STU-2023-020,Engineering,Undergraduate,2023
+STU-2023-021,Computer Science,Undergraduate,2023
+STU-2023-022,Computer Science,Undergraduate,2023
+STU-2023-023,Business,Graduate,2023
+STU-2023-024,Health Sciences,Undergraduate,2023
+STU-2023-025,Arts & Humanities,Undergraduate,2023
+STU-2023-026,Computer Science,Graduate,2023
+STU-2023-027,Arts & Humanities,Undergraduate,2023
+STU-2023-028,Computer Science,Graduate,2023
+STU-2023-029,Business,Undergraduate,2023
+STU-2023-030,Computer Science,Undergraduate,2023
+STU-2023-031,Business,Undergraduate,2023
+STU-2023-032,Computer Science,Undergraduate,2023
+STU-2023-033,Engineering,Undergraduate,2023
+STU-2023-034,Business,Undergraduate,2023
+STU-2023-035,Health Sciences,Undergraduate,2023
+STU-2023-036,Health Sciences,Undergraduate,2023
+STU-2023-037,Business,Undergraduate,2023
+STU-2023-038,Engineering,Undergraduate,2023
+STU-2023-039,Arts & Humanities,Undergraduate,2023
+STU-2023-040,Business,Undergraduate,2023
+STU-2023-041,Computer Science,Undergraduate,2023
+STU-2023-042,Computer Science,Undergraduate,2023
+STU-2023-043,Business,Undergraduate,2023
+STU-2023-044,Arts & Humanities,Undergraduate,2023
+STU-2023-045,Computer Science,Undergraduate,2023
+STU-2023-046,Computer Science,Undergraduate,2023
+STU-2023-047,Business,Graduate,2023
+STU-2023-048,Arts & Humanities,Undergraduate,2023
+STU-2023-049,Business,Undergraduate,2023
+STU-2023-050,Health Sciences,Undergraduate,2023
+STU-2023-051,Health Sciences,Undergraduate,2023
+STU-2023-052,Engineering,Undergraduate,2023
+STU-2023-053,Engineering,Undergraduate,2023
+STU-2023-054,Business,Graduate,2023
+STU-2023-055,Business,Undergraduate,2023
+STU-2023-056,Business,Undergraduate,2023
+STU-2023-057,Business,Undergraduate,2023
+STU-2023-058,Engineering,Graduate,2023
+STU-2023-059,Engineering,Undergraduate,2023
+STU-2023-060,Education,Undergraduate,2023
+STU-2023-061,Business,Graduate,2023
+STU-2023-062,Engineering,Undergraduate,2023
+STU-2023-063,Engineering,Undergraduate,2023
+STU-2023-064,Health Sciences,Undergraduate,2023
+STU-2023-065,Computer Science,Undergraduate,2023
+STU-2023-066,Engineering,Undergraduate,2023
+STU-2023-067,Engineering,Undergraduate,2023
+STU-2023-068,Education,Undergraduate,2023
+STU-2023-069,Education,Graduate,2023
+STU-2023-070,Arts & Humanities,Undergraduate,2023
+STU-2023-071,Business,Undergraduate,2023
+STU-2023-072,Engineering,Undergraduate,2023
+STU-2023-073,Education,Undergraduate,2023
+STU-2023-074,Computer Science,Undergraduate,2023
+STU-2023-075,Computer Science,Undergraduate,2023
+STU-2023-076,Engineering,Undergraduate,2023
+STU-2023-077,Education,Graduate,2023
+STU-2023-078,Arts & Humanities,Undergraduate,2023
+STU-2023-079,Computer Science,Undergraduate,2023
+STU-2023-080,Computer Science,Undergraduate,2023
+STU-2023-081,Computer Science,Undergraduate,2023
+STU-2023-082,Education,Undergraduate,2023
+STU-2023-083,Business,Undergraduate,2023
+STU-2023-084,Education,Graduate,2023
+STU-2023-085,Engineering,Undergraduate,2023
+STU-2023-086,Education,Undergraduate,2023
+STU-2023-087,Computer Science,Undergraduate,2023
+STU-2023-088,Arts & Humanities,Undergraduate,2023
+STU-2023-089,Engineering,Graduate,2023
+STU-2023-090,Business,Undergraduate,2023
+STU-2023-091,Arts & Humanities,Graduate,2023
+STU-2023-092,Computer Science,Undergraduate,2023
+STU-2023-093,Computer Science,Graduate,2023
+STU-2023-094,Computer Science,Undergraduate,2023
+STU-2023-095,Health Sciences,Graduate,2023
+STU-2023-096,Health Sciences,Undergraduate,2023
+STU-2023-097,Education,Undergraduate,2023
+STU-2023-098,Arts & Humanities,Undergraduate,2023
+STU-2023-099,Business,Undergraduate,2023
+STU-2023-100,Health Sciences,Undergraduate,2023
+STU-2023-101,Health Sciences,Graduate,2023
+STU-2023-102,Engineering,Undergraduate,2023
+STU-2023-103,Computer Science,Undergraduate,2023
+STU-2023-104,Business,Graduate,2023
+STU-2023-105,Computer Science,Graduate,2023
+STU-2023-106,Education,Undergraduate,2023
+STU-2023-107,Computer Science,Undergraduate,2023
+STU-2023-108,Computer Science,Undergraduate,2023
+STU-2023-109,Engineering,Undergraduate,2023
+STU-2023-110,Arts & Humanities,Graduate,2023
+STU-2023-111,Arts & Humanities,Graduate,2023
+STU-2023-112,Engineering,Undergraduate,2023
+STU-2023-113,Engineering,Undergraduate,2023
+STU-2023-114,Arts & Humanities,Undergraduate,2023
+STU-2023-115,Arts & Humanities,Graduate,2023
+STU-2023-116,Health Sciences,Undergraduate,2023
+STU-2023-117,Education,Undergraduate,2023
+STU-2023-118,Computer Science,Undergraduate,2023
+STU-2023-119,Engineering,Undergraduate,2023
+STU-2023-120,Computer Science,Undergraduate,2023
+STU-2023-121,Computer Science,Undergraduate,2023
+STU-2023-122,Business,Undergraduate,2023
+STU-2023-123,Education,Undergraduate,2023
+STU-2023-124,Computer Science,Undergraduate,2023
+STU-2023-125,Business,Undergraduate,2023
+STU-2023-126,Computer Science,Undergraduate,2023
+STU-2023-127,Health Sciences,Undergraduate,2023
+STU-2023-128,Business,Undergraduate,2023
+STU-2023-129,Business,Graduate,2023
+STU-2023-130,Arts & Humanities,Graduate,2023
+STU-2023-131,Computer Science,Graduate,2023
+STU-2023-132,Arts & Humanities,Undergraduate,2023
+STU-2023-133,Health Sciences,Undergraduate,2023
+STU-2023-134,Engineering,Graduate,2023
+STU-2023-135,Health Sciences,Undergraduate,2023
+STU-2023-136,Computer Science,Undergraduate,2023
+STU-2023-137,Engineering,Undergraduate,2023
+STU-2023-138,Engineering,Undergraduate,2023
+STU-2023-139,Computer Science,Undergraduate,2023
+STU-2023-140,Education,Undergraduate,2023
+STU-2024-001,Computer Science,Graduate,2024
+STU-2024-002,Computer Science,Undergraduate,2024
+STU-2024-003,Computer Science,Undergraduate,2024
+STU-2024-004,Arts & Humanities,Undergraduate,2024
+STU-2024-005,Engineering,Undergraduate,2024
+STU-2024-006,Business,Undergraduate,2024
+STU-2024-007,Arts & Humanities,Undergraduate,2024
+STU-2024-008,Computer Science,Undergraduate,2024
+STU-2024-009,Engineering,Graduate,2024
+STU-2024-010,Engineering,Graduate,2024
+STU-2024-011,Engineering,Undergraduate,2024
+STU-2024-012,Health Sciences,Graduate,2024
+STU-2024-013,Engineering,Undergraduate,2024
+STU-2024-014,Education,Undergraduate,2024
+STU-2024-015,Computer Science,Undergraduate,2024
+STU-2024-016,Arts & Humanities,Undergraduate,2024
+STU-2024-017,Health Sciences,Undergraduate,2024
+STU-2024-018,Business,Undergraduate,2024
+STU-2024-019,Engineering,Undergraduate,2024
+STU-2024-020,Computer Science,Graduate,2024
+STU-2024-021,Computer Science,Undergraduate,2024
+STU-2024-022,Computer Science,Graduate,2024
+STU-2024-023,Business,Undergraduate,2024
+STU-2024-024,Engineering,Undergraduate,2024
+STU-2024-025,Computer Science,Undergraduate,2024
+STU-2024-026,Business,Undergraduate,2024
+STU-2024-027,Business,Graduate,2024
+STU-2024-028,Engineering,Undergraduate,2024
+STU-2024-029,Arts & Humanities,Undergraduate,2024
+STU-2024-030,Engineering,Undergraduate,2024
+STU-2024-031,Business,Undergraduate,2024
+STU-2024-032,Computer Science,Undergraduate,2024
+STU-2024-033,Business,Undergraduate,2024
+STU-2024-034,Education,Graduate,2024
+STU-2024-035,Business,Undergraduate,2024
+STU-2024-036,Engineering,Undergraduate,2024
+STU-2024-037,Computer Science,Undergraduate,2024
+STU-2024-038,Health Sciences,Graduate,2024
+STU-2024-039,Engineering,Undergraduate,2024
+STU-2024-040,Health Sciences,Undergraduate,2024
+STU-2024-041,Engineering,Undergraduate,2024
+STU-2024-042,Engineering,Undergraduate,2024
+STU-2024-043,Engineering,Undergraduate,2024
+STU-2024-044,Computer Science,Undergraduate,2024
+STU-2024-045,Computer Science,Graduate,2024
+STU-2024-046,Business,Graduate,2024
+STU-2024-047,Engineering,Undergraduate,2024
+STU-2024-048,Arts & Humanities,Graduate,2024
+STU-2024-049,Engineering,Undergraduate,2024
+STU-2024-050,Engineering,Undergraduate,2024
+STU-2024-051,Engineering,Undergraduate,2024
+STU-2024-052,Computer Science,Undergraduate,2024
+STU-2024-053,Computer Science,Undergraduate,2024
+STU-2024-054,Education,Undergraduate,2024
+STU-2024-055,Computer Science,Undergraduate,2024
+STU-2024-056,Computer Science,Undergraduate,2024
+STU-2024-057,Arts & Humanities,Undergraduate,2024
+STU-2024-058,Computer Science,Undergraduate,2024
+STU-2024-059,Health Sciences,Undergraduate,2024
+STU-2024-060,Engineering,Undergraduate,2024
+STU-2024-061,Engineering,Undergraduate,2024
+STU-2024-062,Engineering,Undergraduate,2024
+STU-2024-063,Computer Science,Undergraduate,2024
+STU-2024-064,Health Sciences,Graduate,2024
+STU-2024-065,Education,Undergraduate,2024
+STU-2024-066,Health Sciences,Undergraduate,2024
+STU-2024-067,Health Sciences,Undergraduate,2024
+STU-2024-068,Education,Graduate,2024
+STU-2024-069,Health Sciences,Undergraduate,2024
+STU-2024-070,Computer Science,Undergraduate,2024
+STU-2024-071,Computer Science,Undergraduate,2024
+STU-2024-072,Education,Undergraduate,2024
+STU-2024-073,Health Sciences,Graduate,2024
+STU-2024-074,Engineering,Undergraduate,2024
+STU-2024-075,Computer Science,Undergraduate,2024
+STU-2024-076,Engineering,Undergraduate,2024
+STU-2024-077,Business,Undergraduate,2024
+STU-2024-078,Computer Science,Undergraduate,2024
+STU-2024-079,Business,Undergraduate,2024
+STU-2024-080,Computer Science,Graduate,2024
+STU-2024-081,Computer Science,Undergraduate,2024
+STU-2024-082,Engineering,Undergraduate,2024
+STU-2024-083,Engineering,Graduate,2024
+STU-2024-084,Health Sciences,Graduate,2024
+STU-2024-085,Computer Science,Undergraduate,2024
+STU-2024-086,Engineering,Undergraduate,2024
+STU-2024-087,Arts & Humanities,Undergraduate,2024
+STU-2024-088,Computer Science,Undergraduate,2024
+STU-2024-089,Health Sciences,Undergraduate,2024
+STU-2024-090,Computer Science,Graduate,2024
+STU-2024-091,Business,Undergraduate,2024
+STU-2024-092,Computer Science,Undergraduate,2024
+STU-2024-093,Engineering,Graduate,2024
+STU-2024-094,Business,Undergraduate,2024
+STU-2024-095,Computer Science,Undergraduate,2024
+STU-2024-096,Computer Science,Undergraduate,2024
+STU-2024-097,Engineering,Undergraduate,2024
+STU-2024-098,Engineering,Undergraduate,2024
+STU-2024-099,Engineering,Graduate,2024
+STU-2024-100,Health Sciences,Graduate,2024
+STU-2024-101,Arts & Humanities,Graduate,2024
+STU-2024-102,Computer Science,Undergraduate,2024
+STU-2024-103,Engineering,Undergraduate,2024
+STU-2024-104,Business,Undergraduate,2024
+STU-2024-105,Health Sciences,Undergraduate,2024
+STU-2024-106,Engineering,Undergraduate,2024
+STU-2024-107,Education,Graduate,2024
+STU-2024-108,Health Sciences,Graduate,2024
+STU-2024-109,Health Sciences,Undergraduate,2024
+STU-2024-110,Computer Science,Undergraduate,2024
+STU-2024-111,Business,Undergraduate,2024
+STU-2024-112,Arts & Humanities,Undergraduate,2024
+STU-2024-113,Arts & Humanities,Undergraduate,2024
+STU-2024-114,Arts & Humanities,Undergraduate,2024
+STU-2024-115,Health Sciences,Undergraduate,2024
+STU-2024-116,Health Sciences,Undergraduate,2024
+STU-2024-117,Health Sciences,Undergraduate,2024
+STU-2024-118,Computer Science,Undergraduate,2024
+STU-2024-119,Computer Science,Undergraduate,2024
+STU-2024-120,Computer Science,Undergraduate,2024
+STU-2024-121,Health Sciences,Undergraduate,2024
+STU-2024-122,Engineering,Undergraduate,2024
+STU-2024-123,Education,Undergraduate,2024
+STU-2024-124,Engineering,Undergraduate,2024
+STU-2024-125,Business,Undergraduate,2024
+STU-2024-126,Health Sciences,Graduate,2024
+STU-2024-127,Engineering,Undergraduate,2024
+STU-2024-128,Arts & Humanities,Graduate,2024
+STU-2024-129,Engineering,Undergraduate,2024
+STU-2024-130,Health Sciences,Undergraduate,2024
+STU-2024-131,Engineering,Graduate,2024
+STU-2024-132,Business,Undergraduate,2024
+STU-2024-133,Business,Undergraduate,2024
+STU-2024-134,Computer Science,Undergraduate,2024
+STU-2024-135,Arts & Humanities,Graduate,2024
+STU-2024-136,Education,Graduate,2024
+STU-2024-137,Arts & Humanities,Undergraduate,2024
+STU-2024-138,Computer Science,Undergraduate,2024
+STU-2024-139,Education,Undergraduate,2024
+STU-2024-140,Engineering,Undergraduate,2024
+STU-2025-001,Arts & Humanities,Undergraduate,2025
+STU-2025-002,Computer Science,Graduate,2025
+STU-2025-003,Computer Science,Graduate,2025
+STU-2025-004,Computer Science,Graduate,2025
+STU-2025-005,Business,Undergraduate,2025
+STU-2025-006,Engineering,Undergraduate,2025
+STU-2025-007,Business,Undergraduate,2025
+STU-2025-008,Engineering,Undergraduate,2025
+STU-2025-009,Engineering,Undergraduate,2025
+STU-2025-010,Engineering,Undergraduate,2025
+STU-2025-011,Business,Undergraduate,2025
+STU-2025-012,Engineering,Graduate,2025
+STU-2025-013,Engineering,Undergraduate,2025
+STU-2025-014,Arts & Humanities,Undergraduate,2025
+STU-2025-015,Arts & Humanities,Graduate,2025
+STU-2025-016,Health Sciences,Undergraduate,2025
+STU-2025-017,Computer Science,Undergraduate,2025
+STU-2025-018,Engineering,Undergraduate,2025
+STU-2025-019,Computer Science,Undergraduate,2025
+STU-2025-020,Engineering,Graduate,2025
+STU-2025-021,Education,Undergraduate,2025
+STU-2025-022,Education,Undergraduate,2025
+STU-2025-023,Computer Science,Undergraduate,2025
+STU-2025-024,Education,Graduate,2025
+STU-2025-025,Education,Graduate,2025
+STU-2025-026,Engineering,Undergraduate,2025
+STU-2025-027,Health Sciences,Undergraduate,2025
+STU-2025-028,Engineering,Undergraduate,2025
+STU-2025-029,Business,Undergraduate,2025
+STU-2025-030,Education,Undergraduate,2025
+STU-2025-031,Business,Graduate,2025
+STU-2025-032,Computer Science,Undergraduate,2025
+STU-2025-033,Health Sciences,Undergraduate,2025
+STU-2025-034,Engineering,Undergraduate,2025
+STU-2025-035,Arts & Humanities,Undergraduate,2025
+STU-2025-036,Engineering,Graduate,2025
+STU-2025-037,Computer Science,Undergraduate,2025
+STU-2025-038,Business,Graduate,2025
+STU-2025-039,Computer Science,Undergraduate,2025
+STU-2025-040,Engineering,Undergraduate,2025
+STU-2025-041,Health Sciences,Undergraduate,2025
+STU-2025-042,Health Sciences,Graduate,2025
+STU-2025-043,Engineering,Graduate,2025
+STU-2025-044,Arts & Humanities,Undergraduate,2025
+STU-2025-045,Business,Graduate,2025
+STU-2025-046,Engineering,Undergraduate,2025
+STU-2025-047,Education,Undergraduate,2025
+STU-2025-048,Education,Undergraduate,2025
+STU-2025-049,Engineering,Undergraduate,2025
+STU-2025-050,Business,Graduate,2025
+STU-2025-051,Engineering,Undergraduate,2025
+STU-2025-052,Education,Undergraduate,2025
+STU-2025-053,Arts & Humanities,Graduate,2025
+STU-2025-054,Health Sciences,Undergraduate,2025
+STU-2025-055,Arts & Humanities,Undergraduate,2025
+STU-2025-056,Computer Science,Graduate,2025
+STU-2025-057,Engineering,Undergraduate,2025
+STU-2025-058,Business,Undergraduate,2025
+STU-2025-059,Health Sciences,Undergraduate,2025
+STU-2025-060,Health Sciences,Undergraduate,2025
+STU-2025-061,Health Sciences,Undergraduate,2025
+STU-2025-062,Engineering,Undergraduate,2025
+STU-2025-063,Engineering,Undergraduate,2025
+STU-2025-064,Education,Undergraduate,2025
+STU-2025-065,Business,Undergraduate,2025
+STU-2025-066,Business,Undergraduate,2025
+STU-2025-067,Health Sciences,Undergraduate,2025
+STU-2025-068,Education,Undergraduate,2025
+STU-2025-069,Engineering,Undergraduate,2025
+STU-2025-070,Computer Science,Undergraduate,2025
+STU-2025-071,Engineering,Undergraduate,2025
+STU-2025-072,Engineering,Undergraduate,2025
+STU-2025-073,Engineering,Undergraduate,2025
+STU-2025-074,Arts & Humanities,Undergraduate,2025
+STU-2025-075,Education,Undergraduate,2025
+STU-2025-076,Education,Undergraduate,2025
+STU-2025-077,Engineering,Undergraduate,2025
+STU-2025-078,Business,Undergraduate,2025
+STU-2025-079,Business,Undergraduate,2025
+STU-2025-080,Arts & Humanities,Undergraduate,2025
+STU-2025-081,Education,Graduate,2025
+STU-2025-082,Business,Graduate,2025
+STU-2025-083,Business,Undergraduate,2025
+STU-2025-084,Computer Science,Undergraduate,2025
+STU-2025-085,Education,Undergraduate,2025
+STU-2025-086,Health Sciences,Graduate,2025
+STU-2025-087,Engineering,Undergraduate,2025
+STU-2025-088,Computer Science,Graduate,2025
+STU-2025-089,Computer Science,Undergraduate,2025
+STU-2025-090,Health Sciences,Undergraduate,2025
+STU-2025-091,Computer Science,Undergraduate,2025
+STU-2025-092,Computer Science,Undergraduate,2025
+STU-2025-093,Business,Undergraduate,2025
+STU-2025-094,Engineering,Graduate,2025
+STU-2025-095,Business,Undergraduate,2025
+STU-2025-096,Engineering,Undergraduate,2025
+STU-2025-097,Business,Undergraduate,2025
+STU-2025-098,Health Sciences,Graduate,2025
+STU-2025-099,Business,Undergraduate,2025
+STU-2025-100,Health Sciences,Undergraduate,2025
+STU-2025-101,Computer Science,Undergraduate,2025
+STU-2025-102,Engineering,Graduate,2025
+STU-2025-103,Business,Graduate,2025
+STU-2025-104,Business,Undergraduate,2025
+STU-2025-105,Computer Science,Undergraduate,2025
+STU-2025-106,Business,Graduate,2025
+STU-2025-107,Business,Undergraduate,2025
+STU-2025-108,Education,Undergraduate,2025
+STU-2025-109,Computer Science,Undergraduate,2025
+STU-2025-110,Computer Science,Undergraduate,2025
+STU-2025-111,Computer Science,Undergraduate,2025
+STU-2025-112,Business,Undergraduate,2025
+STU-2025-113,Engineering,Undergraduate,2025
+STU-2025-114,Computer Science,Undergraduate,2025
+STU-2025-115,Health Sciences,Graduate,2025
+STU-2025-116,Arts & Humanities,Undergraduate,2025
+STU-2025-117,Arts & Humanities,Undergraduate,2025
+STU-2025-118,Business,Graduate,2025
+STU-2025-119,Engineering,Undergraduate,2025
+STU-2025-120,Computer Science,Undergraduate,2025
+STU-2025-121,Arts & Humanities,Undergraduate,2025
+STU-2025-122,Arts & Humanities,Undergraduate,2025
+STU-2025-123,Engineering,Undergraduate,2025
+STU-2025-124,Business,Graduate,2025
+STU-2025-125,Arts & Humanities,Undergraduate,2025
+STU-2025-126,Business,Graduate,2025
+STU-2025-127,Engineering,Undergraduate,2025
+STU-2025-128,Computer Science,Undergraduate,2025
+STU-2025-129,Computer Science,Undergraduate,2025
+STU-2025-130,Health Sciences,Undergraduate,2025
+STU-2025-131,Business,Undergraduate,2025
+STU-2025-132,Arts & Humanities,Undergraduate,2025
+STU-2025-133,Business,Undergraduate,2025
+STU-2025-134,Health Sciences,Undergraduate,2025
+STU-2025-135,Computer Science,Undergraduate,2025
+STU-2025-136,Engineering,Undergraduate,2025
+STU-2025-137,Engineering,Undergraduate,2025
+STU-2025-138,Business,Undergraduate,2025
+STU-2025-139,Business,Undergraduate,2025
+STU-2025-140,Business,Undergraduate,2025
