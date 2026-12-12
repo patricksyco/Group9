@@ -30,6 +30,8 @@ def collect_images():
     FIG.mkdir(exist_ok=True)
     for p in (ROOT / "build_tools" / "assets").glob("*.png"):
         shutil.copy(p, FIG / p.name)
+    for p in (PKG / "06_Dashboards" / "metabase" / "screenshots").glob("*.png"):
+        shutil.copy(p, FIG / p.name)
     for p in (PKG / "05_Analytics_Package" / "charts").glob("*.png"):
         shutil.copy(p, FIG / p.name)
     for p in (PKG / "06_Dashboards").glob("*.jpg"):

@@ -64,15 +64,15 @@ RESULT: 16/16 scenarios behaved as the policy requires
 
 LAST 12 AUDIT LOG ENTRIES (sec_audit_log)
 ------------------------------------------------------------------------------------------
-33 | 2026-12-11 22:52:56 | intruder |  | LOGIN | DENIED |  | 
-32 | 2026-12-11 22:52:56 | lib_analyst | analyst | DENIED | DENIED | 0 | reveal 1
-31 | 2026-12-11 22:52:56 | lib_analyst | analyst | LOGIN | ALLOWED |  | 
-30 | 2026-12-11 22:52:56 | dw_admin | admin | REVEAL | ALLOWED | 1 | student_key=1
-29 | 2026-12-11 22:52:56 | dw_admin | admin | LOGIN | ALLOWED |  | 
-28 | 2026-12-11 22:52:56 | dw_admin | admin | QUERY | ALLOWED | 4 | SELECT action, outcome, COUNT(*) FROM sec_audit_log GROUP BY
-27 | 2026-12-11 22:52:56 | dw_admin | admin | LOGIN | ALLOWED |  | 
-26 | 2026-12-11 22:52:56 | dw_admin | admin | QUERY | ALLOWED | 1 | SELECT COUNT(*) FROM sec_student_identity
-25 | 2026-12-11 22:52:56 | dw_admin | admin | LOGIN | ALLOWED |  | 
-24 | 2026-12-11 22:52:56 | head_eng | dept_head | QUERY | ALLOWED | 1 | SELECT department_name, COUNT(*), MIN(student_id_masked) FRO
-23 | 2026-12-11 22:52:56 | head_eng | dept_head | LOGIN | ALLOWED |  | 
-22 | 2026-12-11 22:52:56 | head_cs | dept_head | DENIED | DENIED | 0 | SELECT department_name, COUNT(*) FROM v_usage_cube GROUP BY 
+33 | 2026-12-12 20:25:09 | intruder |  | LOGIN | DENIED |  | 
+32 | 2026-12-12 20:25:09 | lib_analyst | analyst | DENIED | DENIED | 0 | reveal 1
+31 | 2026-12-12 20:25:09 | lib_analyst | analyst | LOGIN | ALLOWED |  | 
+30 | 2026-12-12 20:25:09 | dw_admin | admin | REVEAL | ALLOWED | 1 | student_key=1
+29 | 2026-12-12 20:25:09 | dw_admin | admin | LOGIN | ALLOWED |  | 
+28 | 2026-12-12 20:25:09 | dw_admin | admin | QUERY | ALLOWED | 4 | SELECT action, outcome, COUNT(*) FROM sec_audit_log GROUP BY
+27 | 2026-12-12 20:25:09 | dw_admin | admin | LOGIN | ALLOWED |  | 
+26 | 2026-12-12 20:25:09 | dw_admin | admin | QUERY | ALLOWED | 1 | SELECT COUNT(*) FROM sec_student_identity
+25 | 2026-12-12 20:25:09 | dw_admin | admin | LOGIN | ALLOWED |  | 
+24 | 2026-12-12 20:25:09 | head_eng | dept_head | QUERY | ALLOWED | 1 | SELECT department_name, COUNT(*), MIN(student_id_masked) FRO
+23 | 2026-12-12 20:25:09 | head_eng | dept_head | LOGIN | ALLOWED |  | 
+22 | 2026-12-12 20:25:09 | head_cs | dept_head | DENIED | DENIED | 0 | SELECT department_name, COUNT(*) FROM v_usage_cube GROUP BY 

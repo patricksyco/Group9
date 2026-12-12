@@ -1,9 +1,9 @@
-2026-12-11 22:52:38,207 INFO    === batch 2  mode=incremental  cutoff=None  db=library_dw.db
-2026-12-11 22:52:42,523 INFO    Extracted to staging: {'BOOK_LENDING': 9573, 'DIGITAL': 23540, 'ROOM_BOOKING': 10812} (+ 840 students, 152 catalogue books, 12 rooms)
-2026-12-11 22:52:43,096 INFO    Loans: 9573 raw -> 9365 clean
-2026-12-11 22:52:43,693 INFO    Digital: 23540 raw -> 23286 clean (imputed reading time on 3972 rows, averages {'Article': 40.4, 'E-book': 74.3, 'Journal': 74.8})
-2026-12-11 22:52:44,814 INFO    Rooms: 10812 raw -> 10494 clean (98 near duplicates)
-2026-12-11 22:52:44,879 INFO    dim_student: 0 new rows (0 SCD-2 changes)
-2026-12-11 22:52:45,013 INFO    Load stats: {'fact_book_loan_inserted': 274, 'fact_book_loan_updated': 144, 'fact_digital_usage_inserted': 1254, 'fact_room_booking_inserted': 535}
-2026-12-11 22:52:45,040 INFO    Post-load validation passed (FK integrity, uniqueness, keys, SCD consistency)
-2026-12-11 22:52:45,078 INFO    Batch 2 SUCCESS in 6.9s: extracted={'BOOK_LENDING': 9573, 'DIGITAL': 23540, 'ROOM_BOOKING': 10812} loaded=2063 rejected=37 warnings=1022
+2026-12-12 20:24:17,986 INFO    === batch 2  mode=incremental  cutoff=None  db=library_dw.db
+2026-12-12 20:24:33,143 INFO    Extracted to staging: {'BOOK_LENDING': 9573, 'DIGITAL': 23540, 'ROOM_BOOKING': 10812} (+ 840 students, 152 catalogue books, 12 rooms)
+2026-12-12 20:24:35,110 INFO    Loans: 9573 raw -> 9365 clean
+2026-12-12 20:24:37,137 INFO    Digital: 23540 raw -> 23286 clean (imputed reading time on 3972 rows, averages {'Article': 40.4, 'E-book': 74.3, 'Journal': 74.8})
+2026-12-12 20:24:40,916 INFO    Rooms: 10812 raw -> 10494 clean (98 near duplicates)
+2026-12-12 20:24:41,149 INFO    dim_student: 0 new rows (0 SCD-2 changes)
+2026-12-12 20:24:41,603 INFO    Load stats: {'fact_book_loan_inserted': 274, 'fact_book_loan_updated': 144, 'fact_digital_usage_inserted': 1254, 'fact_room_booking_inserted': 535}
+2026-12-12 20:24:41,711 INFO    Post-load validation passed (FK integrity, uniqueness, keys, SCD consistency)
+2026-12-12 20:24:41,817 INFO    Batch 2 SUCCESS in 23.8s: extracted={'BOOK_LENDING': 9573, 'DIGITAL': 23540, 'ROOM_BOOKING': 10812} loaded=2063 rejected=37 warnings=1022

@@ -60,7 +60,9 @@ You do not use the warehouse directly. You use the **dashboards** (Excel files) 
 `STU-****-118` (only the last three digits). Every access to the system is recorded.
 
 ## 4. Getting started
-1. Ask the data team for the dashboard files (or open them from the shared library drive).
+1. Ask the data team for the dashboard files (or open them from the shared library drive). A web version of the same
+   dashboards runs in **Metabase**: open http://localhost:3000 on the library PC and choose the collection
+   "Group 9 - Library DW" (see the Dashboard Guide, section 6).
 2. Open the file in Excel. If a yellow bar says **Enable Editing**, click it. The files contain no macros and are safe.
 3. You arrive on the **Dashboard** sheet. Please do not edit the other sheets; they hold the data.
 

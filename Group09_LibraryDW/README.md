@@ -22,7 +22,7 @@ backup/restore test, dashboards and `sample_data.sql`. For MySQL 8, see `03_Data
 | 03 | Database files | `01_create_database.sql` ... `07_security_rbac.sql`, `sample_data.sql`, `README.md`, `diagrams/`, `library_dw.db` |
 | 04 | ETL files | `etl_script.py`, `data_quality_report.pdf`, `transformation_rules.xlsx`, `error_log_sample.txt`, `etl_flowchart.png`, `logs/` |
 | 05 | Analytics package | `business_queries.sql` (25 queries), `query_results.xlsx`, `olap_operations_demo.pdf`, `run_analytics.py`, `charts/` |
-| 06 | Dashboards | `executive_dashboard.xlsx/.jpg`, `department_dashboard.xlsx/.jpg`, `operational_dashboard.xlsx/.jpg`, `dashboard_guide.pdf` |
+| 06 | Dashboards | `executive_dashboard.xlsx/.jpg`, `department_dashboard.xlsx/.jpg`, `operational_dashboard.xlsx/.jpg`, `dashboard_guide.pdf`; `metabase/` - the same dashboards as Metabase web dashboards (setup scripts + screenshots) |
 | 07 | Security documentation | `RBAC_policy.pdf`, `security_implementation.pdf`, `backup_recovery_plan.pdf`, `scripts/` (security layer, tests, backup tool) |
 | 08 | User guide (non-technical) | `08_User_Guide.pdf` |
 | 09 | Source data | `book_transactions.csv`, `digital_usage.xlsx`, `room_bookings.csv`, `reference/` |

@@ -72,16 +72,16 @@ statement, rows returned, and outcome. It is written through a separate connecti
 logged. Analysts and department heads cannot read the log; admins review it weekly. Latest entries:
 | audit_id | event_time | username | role_name | action | outcome | rows_returned |
 |---|---|---|---|---|---|---|
-| 36 | 2026-12-11 22:53:00 | backup_service | admin | RESTORE | ALLOWED |  |
-| 35 | 2026-12-11 22:52:59 | backup_service | admin | BACKUP | ALLOWED |  |
-| 34 | 2026-12-11 22:52:57 | backup_service | admin | BACKUP | ALLOWED |  |
-| 33 | 2026-12-11 22:52:56 | intruder |  | LOGIN | DENIED |  |
-| 32 | 2026-12-11 22:52:56 | lib_analyst | analyst | DENIED | DENIED | 0.0 |
-| 31 | 2026-12-11 22:52:56 | lib_analyst | analyst | LOGIN | ALLOWED |  |
-| 30 | 2026-12-11 22:52:56 | dw_admin | admin | REVEAL | ALLOWED | 1.0 |
-| 29 | 2026-12-11 22:52:56 | dw_admin | admin | LOGIN | ALLOWED |  |
-| 28 | 2026-12-11 22:52:56 | dw_admin | admin | QUERY | ALLOWED | 4.0 |
-| 27 | 2026-12-11 22:52:56 | dw_admin | admin | LOGIN | ALLOWED |  |
+| 36 | 2026-12-12 20:25:15 | backup_service | admin | RESTORE | ALLOWED |  |
+| 35 | 2026-12-12 20:25:13 | backup_service | admin | BACKUP | ALLOWED |  |
+| 34 | 2026-12-12 20:25:11 | backup_service | admin | BACKUP | ALLOWED |  |
+| 33 | 2026-12-12 20:25:09 | intruder |  | LOGIN | DENIED |  |
+| 32 | 2026-12-12 20:25:09 | lib_analyst | analyst | DENIED | DENIED | 0.0 |
+| 31 | 2026-12-12 20:25:09 | lib_analyst | analyst | LOGIN | ALLOWED |  |
+| 30 | 2026-12-12 20:25:09 | dw_admin | admin | REVEAL | ALLOWED | 1.0 |
+| 29 | 2026-12-12 20:25:09 | dw_admin | admin | LOGIN | ALLOWED |  |
+| 28 | 2026-12-12 20:25:09 | dw_admin | admin | QUERY | ALLOWED | 4.0 |
+| 27 | 2026-12-12 20:25:09 | dw_admin | admin | LOGIN | ALLOWED |  |
 
 ## 6. Test evidence (security_demo.py)
 

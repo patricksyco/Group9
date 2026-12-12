@@ -343,6 +343,14 @@ s = slide("CONTENT", "Three dashboards, one per audience",
 bullets(s, ["Yellow drop-down cells drive formulas and charts - no macros, opens in Excel, LibreOffice and Google Sheets",
             "Refreshed after every nightly ETL in about 20 seconds"], 0.6, 6.0, 12.1, 0.9, 15);
 
+// ================================================================== 17b Metabase
+s = slide("CONTENT", "Web dashboards in Metabase");
+img(s, "metabase_executive.png", 0.6, 1.35, 6.0, 4.7, "Metabase executive dashboard");
+img(s, "metabase_operational.png", 6.75, 1.35, 6.0, 4.7, "Metabase operational dashboard");
+bullets(s, ["Metabase (open-source, web-based) on the same warehouse: Executive, Department, Operational and OLAP dashboards",
+            "Built automatically through Metabase's API (setup_metabase.py): 37 SQL questions, drop-down filters, Group 9 colours"],
+        0.6, 6.15, 12.1, 0.8, 14);
+
 // ================================================================== 18 security
 newSection("Security and operations");
 s = slide("CONTENT", "Least privilege, private by design",

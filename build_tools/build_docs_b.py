@@ -102,7 +102,36 @@ python build_dashboards.py
 ```
 This takes about 20 seconds in total and replaces the four files of this folder.
 
-## 6. Good practice
+## 6. Web dashboards in Metabase
+The same three dashboards, plus an OLAP and analytics dashboard, are also available as **web dashboards** in
+**Metabase** (open-source, web-based). They read the same warehouse, so the numbers are identical to the Excel files.
+
+| Metabase dashboard | Filters at the top | Same content as |
+|---|---|---|
+| 1. Executive dashboard - Library Director | Year | executive_dashboard.xlsx |
+| 2. Department dashboard - heads of department | Department, Year | department_dashboard.xlsx |
+| 3. Operational dashboard - library staff | Month | operational_dashboard.xlsx |
+| 4. OLAP and analytics - business questions | - | query_results.xlsx (Q02-Q22) |
+
+**How to use:**
+1. Start Metabase (`06_Dashboards/metabase/start_metabase.ps1`) and open http://localhost:3000 in any browser.
+2. Open the collection **Group 9 - Library DW** and choose a dashboard.
+3. Change a filter (for example Department = Business). Every card updates at once.
+4. Hover over a bar or line point to see its exact value. Click a card title to open the question and its SQL.
+5. Use the download icon at the top right to save the dashboard as a PDF.
+
+After each ETL run, `python setup_metabase.py --refresh` re-reads the warehouse. Full setup steps are in
+`06_Dashboards/metabase/METABASE_README.md`.
+
+{img("metabase_executive.png", "Metabase - Executive dashboard (Year = 2026)")}
+
+{img("metabase_department.png", "Metabase - Department dashboard (Engineering, 2026)", 470)}
+
+{img("metabase_operational.png", "Metabase - Operational dashboard (2026-11)", 470)}
+
+{img("metabase_olap.png", "Metabase - OLAP and analytics dashboard", 400)}
+
+## 7. Good practice
 * Compare like with like: the Executive tiles already compare the same months of each year. Avoid comparing a
   part-year with a full year.
 * Downloads, loans and bookings are different units. Compare **trends** (growth %), not raw numbers, across services.
@@ -394,7 +423,9 @@ You do not use the warehouse directly. You use the **dashboards** (Excel files) 
 `STU-****-118` (only the last three digits). Every access to the system is recorded.
 
 ## 4. Getting started
-1. Ask the data team for the dashboard files (or open them from the shared library drive).
+1. Ask the data team for the dashboard files (or open them from the shared library drive). A web version of the same
+   dashboards runs in **Metabase**: open http://localhost:3000 on the library PC and choose the collection
+   "Group 9 - Library DW" (see the Dashboard Guide, section 6).
 2. Open the file in Excel. If a yellow bar says **Enable Editing**, click it. The files contain no macros and are safe.
 3. You arrive on the **Dashboard** sheet. Please do not edit the other sheets; they hold the data.
 

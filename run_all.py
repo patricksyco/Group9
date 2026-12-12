@@ -40,6 +40,14 @@ def main():
     if "--new-data" in sys.argv:
         run([py, "generate_source_data.py"], BT)
     run([py, "run_pipeline.py"], PKG)
+    mb = PKG / "06_Dashboards" / "metabase"
+    try:                                       # refresh Metabase + screenshots when Metabase is running
+        import requests
+        requests.get("http://localhost:3000/api/health", timeout=3).raise_for_status()
+        run([py, "setup_metabase.py", "--refresh"], mb)
+        run([py, "take_screenshots.py"], mb)
+    except Exception as e:
+        print("Metabase not running - keeping existing Metabase screenshots:", type(e).__name__)
     run([py, "make_diagrams.py"], BT)
     run([py, "build_docs_a.py"], BT)
     run([py, "build_docs_b.py"], BT)

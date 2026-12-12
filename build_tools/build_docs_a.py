@@ -449,7 +449,9 @@ The heaviest query runs in about 0.2 s on the prototype (see query_results.xlsx,
   * forecast: trend x seasonal index, 6 months ahead;
   * anomaly detection: weekly use vs the same week in other years (finds the July 2025 outage) and monthly room use
     vs other years (finds R204 closed in October 2025).
-* **Dashboards**: three Excel workbooks with drop-down selectors bound to formulas and charts (see dashboard_guide.pdf).
+* **Dashboards**: three Excel workbooks with drop-down selectors bound to formulas and charts, and the same dashboards
+  (plus an OLAP and analytics dashboard) as web dashboards in **Metabase** (open-source), built automatically through
+  its API from the same warehouse (see dashboard_guide.pdf and 06_Dashboards/metabase).
 
 ## 9. Security, backup and scalability
 * **RBAC**: admin (everything), analyst (read-only on dims, facts and views), dept_head (only `my_*` views of their

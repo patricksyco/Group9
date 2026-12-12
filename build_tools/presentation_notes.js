@@ -286,6 +286,23 @@ LIVE DEMO STEPS:
 
 KEY POINT: the yellow cells are drop-down lists that drive formulas. There are no macros, so the files open safely, and they are refreshed after each nightly ETL in about 20 seconds.
 
+TRANSITION: "Next, a quick look at the same dashboards on the web."`,
+
+// 17b - Metabase
+`PRESENTER: MUHIZI SHYAKA Patrick (about 1.5 minutes)
+
+SAY: "We also built the dashboards as web dashboards in Metabase, an open-source business-intelligence tool that runs in the browser."
+
+EXPLAIN:
+- Metabase reads exactly the same warehouse, so every number matches the Excel dashboards (for example 2,558 loans and 56,732 downloads in 2026).
+- There are four dashboards: Executive (Year filter), Department (Department and Year filters), Operational (Month filter), and an OLAP and analytics dashboard that answers the business questions.
+- Left screenshot: the Executive dashboard with the KPI cards and monthly trends. Right: the Operational dashboard with daily activity, peak times, room use and data-load health.
+- We did not build these by hand. A script (setup_metabase.py) creates them through Metabase's API: 37 SQL questions, the filters and the colours. They can be rebuilt in seconds after a change.
+
+ADVANTAGES OVER EXCEL: it runs in any browser, several people can use it at the same time, you can hover over a chart for exact values or click a card to see its SQL, and it exports to PDF.
+
+LIVE DEMO (if time allows): open http://localhost:3000, open the Department dashboard and change the Department filter to Business.
+
 TRANSITION: "Marie Mercie will explain how the data is protected."`,
 
 // 18 - Security

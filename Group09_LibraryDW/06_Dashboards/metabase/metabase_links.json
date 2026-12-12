@@ -1,0 +1,22 @@
+{
+ "executive": {
+  "id": 18,
+  "app_url": "http://localhost:3000/dashboard/18",
+  "public_url": "http://localhost:3000/public/dashboard/b17cc27c-f89b-41fa-a7c4-37928a3b316c"
+ },
+ "department": {
+  "id": 19,
+  "app_url": "http://localhost:3000/dashboard/19",
+  "public_url": "http://localhost:3000/public/dashboard/62fbddc1-ff77-4143-9588-e57f1f862853"
+ },
+ "operational": {
+  "id": 20,
+  "app_url": "http://localhost:3000/dashboard/20",
+  "public_url": "http://localhost:3000/public/dashboard/ad33aedf-5bbe-4bdc-9bed-ef7d69912673"
+ },
+ "olap": {
+  "id": 21,
+  "app_url": "http://localhost:3000/dashboard/21",
+  "public_url": "http://localhost:3000/public/dashboard/fc6b0380-9a4e-4126-9255-676d088a39d0"
+ }
+}
