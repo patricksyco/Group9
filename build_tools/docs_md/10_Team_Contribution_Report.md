@@ -73,7 +73,7 @@
 * **Keep raw data in staging.** Being able to compare raw and clean values made debugging and the quality report easy.
 * **Make every rule traceable.** Rule ids shared by the code, the error log and the documentation let a reviewer
   follow any row from source to warehouse.
-* **Test what you claim.** Security and backup are proved by scripts (16/16 security scenarios, identical
+* **Test what you claim.** Security and backup are proved by scripts (21/21 security scenarios, identical
   restores), not just described.
 * **Choose charts for the reader.** Different scales need separate panels; a heat map answers "when" better than a
   table.

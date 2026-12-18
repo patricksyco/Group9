@@ -354,7 +354,7 @@ bullets(s, ["Metabase (open-source, web-based) on the same warehouse: Executive,
 // ================================================================== 18 security
 newSection("Security and operations");
 s = slide("CONTENT", "Least privilege, private by design",
-  "Three roles. Department heads only see their own department through filtered views. Real StudentIDs live in one admin-only table; everyone else sees a salted hash and STU-****-118. Every access is audited. 16 automated tests prove it, including a sub-query trick.");
+  "Three roles. Department heads only see their own department through filtered views. Real StudentIDs live in one admin-only table; everyone else sees a salted hash and STU-****-118. Everyone signs in with their own password. Every access is audited. 21 automated tests prove it, including a sub-query trick and account lockout.");
 const roles = [["admin", "everything; may reveal a student id - always audited", HEX.navy],
                ["analyst", "read-only on dimensions, facts and views; masked ids only", HEX.blue],
                ["dept_head", "own department only, through my_* views", HEX.aqua]];
@@ -364,17 +364,18 @@ roles.forEach((r, i) => {
   s.addText([{ text: r[0], options: { bold: true, breakLine: true, fontSize: 18 } }, { text: r[1], options: { fontSize: 14, color: HEX.muted } }],
     { x: 1.6, y: 1.45 + i * 1.3, w: 5.4, h: 1.05, margin: 0, valign: "middle", isTextBox: true });
 });
-bullets(s, ["Pseudonymised StudentID (salted SHA-256) + masked display id",
+bullets(s, ["Own username + password per user (PBKDF2 hash, lockout after 5 tries), also on Metabase",
+            "Pseudonymised StudentID (salted SHA-256) + masked display id",
             "TLS in transit; InnoDB and backups encrypted at rest",
-            "sec_audit_log: logins, queries, denials, reveals, ETL, backups",
-            "No salary data stored - nobody can access it"], 0.6, 5.4, 6.6, 1.45, 14);
+            "sec_audit_log: logins, queries, denials, reveals, ETL, backups"], 0.6, 5.35, 6.6, 1.55, 13);
 card(s, 7.6, 1.4, 5.1, 5.3, "tests");
-stat(s, 7.9, 1.7, 4.6, "16 / 16", "security test scenarios pass (security_demo.py)", HEX.aqua);
+stat(s, 7.9, 1.7, 4.6, "21 / 21", "security test scenarios pass (security_demo.py)", HEX.aqua);
 s.addText([{ text: "Blocked in the tests:", options: { bold: true, breakLine: true } },
            { text: "analyst reading real StudentIDs, even via a sub-query", options: { bullet: true, breakLine: true } },
            { text: "analyst deleting fact rows", options: { bullet: true, breakLine: true } },
            { text: "CS head reading all departments", options: { bullet: true, breakLine: true } },
-           { text: "unknown user login", options: { bullet: true } }],
+           { text: "unknown user or wrong password", options: { bullet: true, breakLine: true } },
+           { text: "5 wrong passwords: account locked", options: { bullet: true } }],
   { x: 7.9, y: 3.7, w: 4.6, h: 2.8, fontSize: 15, margin: 0, valign: "top", paraSpaceAfter: 6, isTextBox: true });
 
 // ================================================================== 19 backup

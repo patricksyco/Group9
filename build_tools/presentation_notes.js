@@ -301,7 +301,9 @@ EXPLAIN:
 
 ADVANTAGES OVER EXCEL: it runs in any browser, several people can use it at the same time, you can hover over a chart for exact values or click a card to see its SQL, and it exports to PDF.
 
-LIVE DEMO (if time allows): open http://localhost:3000, open the Department dashboard and change the Department filter to Business.
+LIVE DEMO (if time allows): open http://localhost:3000 and sign in as director@group9.local. Open the Department dashboard and change the Department filter to Business. Then sign out and sign in as head_cs@group9.local: only the Computer Science dashboard is visible.
+
+NOTE: every dashboard needs a login; there are no public links.
 
 TRANSITION: "Marie Mercie will explain how the data is protected."`,
 
@@ -309,6 +311,8 @@ TRANSITION: "Marie Mercie will explain how the data is protected."`,
 `PRESENTER: NIKUZWE Marie Mercie (about 2 minutes)
 
 SAY: "Security follows the principle of least privilege: each person sees only what they need."
+
+SIGNING IN: every user has their own username and password. Only a salted, hashed version of the password is stored (PBKDF2). Five wrong passwords lock the account for 15 minutes. The same login works in the Metabase web dashboards, where a head of department sees only a dashboard of their own department.
 
 THE THREE ROLES:
 1. ADMIN: full access, including real student numbers when necessary, and every such access is recorded.
@@ -322,7 +326,7 @@ STUDENT PRIVACY:
 - An audit log records every login, query, refused access, data load and backup.
 - The warehouse stores no salary data, so nobody can access salaries through it.
 
-PROOF (right): 16 out of 16 automated security tests pass. These include an analyst trying to read student numbers through a hidden sub-query, an analyst trying to delete data, and a department head trying to see other departments. All were blocked.
+PROOF (right): 21 out of 21 automated security tests pass. These include an analyst trying to read student numbers through a hidden sub-query, an analyst trying to delete data, a department head trying to see other departments, a wrong password, one user's password used for another account, and the lockout after 5 wrong passwords. All were blocked.
 
 LIKELY QUESTION: "How do you protect student privacy?" Use this slide.`,
 

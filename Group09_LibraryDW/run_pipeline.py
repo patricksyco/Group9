@@ -5,7 +5,8 @@ run_pipeline.py - rebuilds and verifies the whole warehouse with one command.
 
 1. ETL full load "as of" 2026-10-31, then an incremental load (demonstrates both modes)
 2. business queries -> 05_Analytics_Package/query_results.xlsx + charts
-3. security tests   -> 07_Security_Documentation/scripts/security_test_results.txt
+3. user passwords (hashes; plain passwords in the git-ignored user_credentials.json)
+   + security tests -> 07_Security_Documentation/scripts/security_test_results.txt
 4. backup + restore test -> 07_Security_Documentation/scripts/restore_test_results.txt
 5. dashboards       -> 06_Dashboards/*.xlsx + *.jpg
 6. sample_data.sql  -> 03_Database_Files/sample_data.sql
@@ -21,6 +22,7 @@ STEPS = [
     ("ETL full load (as of 2026-10-31)", "04_ETL_Files", ["etl_script.py", "--mode", "full", "--cutoff", "2026-10-31"]),
     ("ETL incremental load", "04_ETL_Files", ["etl_script.py", "--mode", "incremental"]),
     ("Business queries, forecast, charts", "05_Analytics_Package", ["run_analytics.py"]),
+    ("User credentials", "07_Security_Documentation/scripts", ["manage_users.py", "init"]),
     ("Security tests", "07_Security_Documentation/scripts", ["security_demo.py"]),
     ("Backup + restore test", "07_Security_Documentation/scripts", ["backup_recovery.py", "test"]),
     ("Dashboards", "06_Dashboards", ["build_dashboards.py"]),

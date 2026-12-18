@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent
 PKG = ROOT / "Group09_LibraryDW"
 BT = ROOT / "build_tools"
 EXCLUDE_PARTS = {"backups", "__pycache__"}
-EXCLUDE_NAMES = {"backup.key", "restored_library_dw.db"}
+EXCLUDE_NAMES = {"backup.key", "restored_library_dw.db", "user_credentials.json"}
 
 
 def run(args, cwd):

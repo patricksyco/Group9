@@ -68,16 +68,39 @@ A department head never reads base tables. They read **views filtered to their d
 * New account: request by the person's manager -> approved by the Library Director -> created by admin with the
   lowest role that covers the need.
 * Leavers and role changes: deactivated (`is_active = 0`) the same day; MySQL account locked.
-* Passwords and MFA are managed by the university identity provider / DBMS. They are never stored in the warehouse.
-  TLS is required on every connection (`REQUIRE SSL`).
+* **Every account signs in with its own username and password.** In MySQL these are the server's own account
+  passwords (`CREATE USER ... IDENTIFIED BY`, `REQUIRE SSL`); in the prototype they are checked by
+  `security_layer.py` against `sec_user_credential`, which holds only a salted PBKDF2-HMAC-SHA256 hash
+  (310,000 iterations), never the password.
+* Password rules: at least 10 characters with upper case, lower case, a digit and a symbol, not containing the
+  username. Users change their own password from the portal menu; the admin can reset one.
+* **5 wrong passwords lock the account for 15 minutes.** The message never says whether the username or the
+  password was wrong. Every success, failure, lock, unlock and reset is written to the audit log.
+* Initial passwords are created by `manage_users.py` and handed to each person privately. They are kept in
+  `user_credentials.json`, which is excluded from Git and from the submission, like the backup key.
+* The same accounts and passwords sign in to the **Metabase** web dashboards, where each role sees only its own
+  dashboards (dashboard guide, section 6).
 * Access review: every semester the admin lists all accounts and roles; the Library Director re-approves them.
 
-## 7. Monitoring
+## 7. Signing in and what each role can do
+`library_portal.py` is the sign-in console of the prototype. After a successful login it shows only the
+features of the user's role:
+
+| Role | Menu after signing in |
+|---|---|
+| admin | library KPIs, all departments, business queries Q01-Q25, audit log, reveal a student, manage accounts (reset password, unlock, disable/enable), full SQL console, change own password |
+| analyst | library KPIs, all departments, business queries Q01-Q25, read-only SQL console, change own password |
+| dept_head | own department: summary, month by month, book loans, room bookings, e-resources; SQL console on `my_*` views only; change own password |
+
+The menu is only a convenience: every request still passes through the engine-level authorizer, so typing a
+forbidden query in the SQL console is refused and logged.
+
+## 8. Monitoring
 Every login, query, denial, identity reveal, ETL run, backup and restore is written to `sec_audit_log`. Denials are
 reviewed weekly. Repeated denials for the same user are investigated.
 
-## 8. Verification
-The policy is tested automatically by `security_demo.py` (16 scenarios):
+## 9. Verification
+The policy is tested automatically by `security_demo.py` (21 scenarios):
 
 ```
 [PASS] lib_analyst  Analyst reads the usage cube (aggregate)
@@ -96,6 +119,11 @@ The policy is tested automatically by `security_demo.py` (16 scenarios):
 [PASS] dw_admin     reveal_student(1) - unmask a pseudonymised student
 [PASS] lib_analyst  reveal_student(1) - unmask a pseudonymised student
 [PASS] intruder     unknown user cannot open a session (LOGIN DENIED audited)
-RESULT: 16/16 scenarios behaved as the policy requires
+[PASS] lib_analyst  correct username + wrong password is refused
+[PASS] head_cs      another user's password does not work (credentials are per user)
+[PASS] head_eng     after 5 wrong passwords the account is locked (right password refused)
+[PASS] head_eng     admin unlocks the account -> the user can sign in again
+[PASS] lib_analyst  analyst cannot reset another user's password
+RESULT: 21/21 scenarios behaved as the policy requires
 ```
 

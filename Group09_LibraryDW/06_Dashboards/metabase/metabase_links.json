@@ -1,22 +1,62 @@
 {
- "executive": {
-  "id": 18,
-  "app_url": "http://localhost:3000/dashboard/18",
-  "public_url": "http://localhost:3000/public/dashboard/b17cc27c-f89b-41fa-a7c4-37928a3b316c"
+ "login_url": "http://localhost:3000",
+ "note": "Every dashboard requires a Metabase login. Passwords: 07_Security_Documentation/scripts/user_credentials.json (git-ignored) - python manage_users.py show",
+ "dashboards": {
+  "executive": {
+   "id": 28,
+   "app_url": "http://localhost:3000/dashboard/28"
+  },
+  "department": {
+   "id": 29,
+   "app_url": "http://localhost:3000/dashboard/29"
+  },
+  "operational": {
+   "id": 30,
+   "app_url": "http://localhost:3000/dashboard/30"
+  },
+  "olap": {
+   "id": 31,
+   "app_url": "http://localhost:3000/dashboard/31"
+  },
+  "dept_computer": {
+   "id": 32,
+   "app_url": "http://localhost:3000/dashboard/32"
+  },
+  "dept_engineering": {
+   "id": 33,
+   "app_url": "http://localhost:3000/dashboard/33"
+  }
  },
- "department": {
-  "id": 19,
-  "app_url": "http://localhost:3000/dashboard/19",
-  "public_url": "http://localhost:3000/public/dashboard/62fbddc1-ff77-4143-9588-e57f1f862853"
- },
- "operational": {
-  "id": 20,
-  "app_url": "http://localhost:3000/dashboard/20",
-  "public_url": "http://localhost:3000/public/dashboard/ad33aedf-5bbe-4bdc-9bed-ef7d69912673"
- },
- "olap": {
-  "id": 21,
-  "app_url": "http://localhost:3000/dashboard/21",
-  "public_url": "http://localhost:3000/public/dashboard/fc6b0380-9a4e-4126-9255-676d088a39d0"
- }
+ "accounts": [
+  {
+   "username": "director",
+   "metabase_login": "director@group9.local",
+   "role": "analyst",
+   "sees": "dashboards 1-4, may write SQL"
+  },
+  {
+   "username": "dw_admin",
+   "metabase_login": "dw_admin@group9.local",
+   "role": "admin",
+   "sees": "everything (Metabase administrator)"
+  },
+  {
+   "username": "head_cs",
+   "metabase_login": "head_cs@group9.local",
+   "role": "dept_head",
+   "sees": "My department - Computer Science only"
+  },
+  {
+   "username": "head_eng",
+   "metabase_login": "head_eng@group9.local",
+   "role": "dept_head",
+   "sees": "My department - Engineering only"
+  },
+  {
+   "username": "lib_analyst",
+   "metabase_login": "lib_analyst@group9.local",
+   "role": "analyst",
+   "sees": "dashboards 1-4, may write SQL"
+  }
+ ]
 }

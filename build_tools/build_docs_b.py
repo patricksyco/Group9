@@ -113,9 +113,26 @@ The same three dashboards, plus an OLAP and analytics dashboard, are also availa
 | 3. Operational dashboard - library staff | Month | operational_dashboard.xlsx |
 | 4. OLAP and analytics - business questions | - | query_results.xlsx (Q02-Q22) |
 
+**Signing in.** Every Metabase dashboard needs a login: there are no public links. Each person signs in with
+their own e-mail-style login (`<username>@group9.local`) and the same password as the library portal. What
+appears after the login depends on the role:
+
+| Login | Role | Sees after signing in |
+|---|---|---|
+| `dw_admin@group9.local` | admin | everything, plus Metabase administration |
+| `director@group9.local`, `lib_analyst@group9.local` | analyst | dashboards 1-4; may write their own SQL questions |
+| `head_cs@group9.local` | head of department | only **My department - Computer Science** |
+| `head_eng@group9.local` | head of department | only **My department - Engineering** |
+
+A head of department's dashboard has the department fixed inside its SQL (not a filter), the group has no
+access to any other collection and may not write its own queries, so it cannot reach another department's data.
+A wrong password is refused, and a head who opens another dashboard's address gets "Sorry, you don't have
+permission to see that."
+
 **How to use:**
-1. Start Metabase (`06_Dashboards/metabase/start_metabase.ps1`) and open http://localhost:3000 in any browser.
-2. Open the collection **Group 9 - Library DW** and choose a dashboard.
+1. Start Metabase (`06_Dashboards/metabase/start_metabase.ps1`), open http://localhost:3000 in any browser and
+   sign in with your own login.
+2. Open the collection you are given (**Group 9 - Library DW** for analysts) and choose a dashboard.
 3. Change a filter (for example Department = Business). Every card updates at once.
 4. Hover over a bar or line point to see its exact value. Click a card title to open the question and its SQL.
 5. Use the download icon at the top right to save the dashboard as a PDF.
@@ -130,6 +147,8 @@ After each ETL run, `python setup_metabase.py --refresh` re-reads the warehouse.
 {img("metabase_operational.png", "Metabase - Operational dashboard (2026-11)", 470)}
 
 {img("metabase_olap.png", "Metabase - OLAP and analytics dashboard", 400)}
+
+{img("metabase_dept_computer.png", "Metabase - what head_cs sees after signing in: Computer Science only", 470)}
 
 ## 7. Good practice
 * Compare like with like: the Executive tiles already compare the same months of each year. Avoid comparing a
@@ -198,16 +217,39 @@ A department head never reads base tables. They read **views filtered to their d
 * New account: request by the person's manager -> approved by the Library Director -> created by admin with the
   lowest role that covers the need.
 * Leavers and role changes: deactivated (`is_active = 0`) the same day; MySQL account locked.
-* Passwords and MFA are managed by the university identity provider / DBMS. They are never stored in the warehouse.
-  TLS is required on every connection (`REQUIRE SSL`).
+* **Every account signs in with its own username and password.** In MySQL these are the server's own account
+  passwords (`CREATE USER ... IDENTIFIED BY`, `REQUIRE SSL`); in the prototype they are checked by
+  `security_layer.py` against `sec_user_credential`, which holds only a salted PBKDF2-HMAC-SHA256 hash
+  (310,000 iterations), never the password.
+* Password rules: at least 10 characters with upper case, lower case, a digit and a symbol, not containing the
+  username. Users change their own password from the portal menu; the admin can reset one.
+* **5 wrong passwords lock the account for 15 minutes.** The message never says whether the username or the
+  password was wrong. Every success, failure, lock, unlock and reset is written to the audit log.
+* Initial passwords are created by `manage_users.py` and handed to each person privately. They are kept in
+  `user_credentials.json`, which is excluded from Git and from the submission, like the backup key.
+* The same accounts and passwords sign in to the **Metabase** web dashboards, where each role sees only its own
+  dashboards (dashboard guide, section 6).
 * Access review: every semester the admin lists all accounts and roles; the Library Director re-approves them.
 
-## 7. Monitoring
+## 7. Signing in and what each role can do
+`library_portal.py` is the sign-in console of the prototype. After a successful login it shows only the
+features of the user's role:
+
+| Role | Menu after signing in |
+|---|---|
+| admin | library KPIs, all departments, business queries Q01-Q25, audit log, reveal a student, manage accounts (reset password, unlock, disable/enable), full SQL console, change own password |
+| analyst | library KPIs, all departments, business queries Q01-Q25, read-only SQL console, change own password |
+| dept_head | own department: summary, month by month, book loans, room bookings, e-resources; SQL console on `my_*` views only; change own password |
+
+The menu is only a convenience: every request still passes through the engine-level authorizer, so typing a
+forbidden query in the SQL console is refused and logged.
+
+## 8. Monitoring
 Every login, query, denial, identity reveal, ETL run, backup and restore is written to `sec_audit_log`. Denials are
 reviewed weekly. Repeated denials for the same user are investigated.
 
-## 8. Verification
-The policy is tested automatically by `security_demo.py` (16 scenarios):
+## 9. Verification
+The policy is tested automatically by `security_demo.py` ({len(passed)} scenarios):
 {pre(chr(10).join(passed) + chr(10) + [l for l in SEC.splitlines() if l.startswith("RESULT")][0])}
 """
     (dc.MD_OUT / "RBAC_policy.md").write_text(md, encoding="utf-8")
@@ -225,7 +267,7 @@ def security_impl():
 ## 1. Overview
 | Control | MySQL 8 production design | SQLite prototype (delivered, tested) |
 |---|---|---|
-| Authentication | Named accounts, `REQUIRE SSL`, university identity provider | `sec_app_user` (active flag) checked at session start |
+| Authentication | Named accounts with passwords, `REQUIRE SSL`, university identity provider | Username + password per user; salted PBKDF2 hash in `sec_user_credential`; lockout after 5 failures |
 | Authorisation (RBAC) | Roles + GRANTs (`07_security_rbac.sql`) | Engine-level **authorizer callback** (`security_layer.py`) |
 | Row-level security | DEFINER views filtered by `CURRENT_USER()` | Session views pinned to the user's department |
 | Data masking / pseudonymisation | Same tables: hash + masked ID, identity table admin-only | Same |
@@ -261,7 +303,22 @@ database engine, after parsing. Sub-queries, aliases or views cannot bypass it (
 * Reads of `sec_*`, `stg_*`, `etl_*` are denied for non-admins, whether direct or hidden in a sub-query.
 * Department heads may name only `my_*` views and `dim_date`.
 
-## 4. Encryption
+## 4. Authentication (sign-in)
+Every session starts with a username **and** a password: `SecureSession(username, password)`.
+1. The account must exist in `sec_app_user` and be active.
+2. The password is hashed with the stored salt (PBKDF2-HMAC-SHA256, 310,000 iterations) and compared in constant
+   time (`hmac.compare_digest`) with the stored hash. The password itself is never stored or logged.
+3. A wrong password adds 1 to `failed_attempts`; at 5 the account is locked for 15 minutes (`locked_until`).
+   Even the right password is refused while locked. An admin can unlock it.
+4. Unknown user, wrong password and missing credential all give the same message, "invalid username or
+   password", and an unknown user costs the same hashing time, so an attacker cannot discover valid usernames.
+5. Only after a successful login is the authorizer installed with that user's role and department.
+
+`manage_users.py init` gives every account a strong random password and stores the hashes; the passwords go to
+`user_credentials.json` (git-ignored, not in the zip) so the team can hand them out. `library_portal.py` is the
+interactive sign-in console. The Metabase accounts are created with the same usernames and passwords.
+
+## 5. Encryption
 * **In transit**: all MySQL accounts are created `REQUIRE SSL`; dashboards and analysts connect over TLS.
 * **At rest (database)**: `ALTER DATABASE library_dw DEFAULT ENCRYPTION='Y'`. Every InnoDB table is encrypted with
   a master key held in the keyring component (not in the data directory).
@@ -269,14 +326,15 @@ database engine, after parsing. Sub-queries, aliases or views cannot bypass it (
   comes from `LIBDW_BACKUP_KEY` / a key vault, never stored next to the backups. A SHA-256 checksum of the file and
   of the content detects tampering (restore test 3).
 
-## 5. Audit logging
-`sec_audit_log` records: time, user, role, action (LOGIN, QUERY, DENIED, REVEAL, ETL, BACKUP, RESTORE), object,
+## 6. Audit logging
+`sec_audit_log` records: time, user, role, action (LOGIN, QUERY, DENIED, REVEAL, PASSWORD, UNLOCK, ETL, BACKUP,
+RESTORE), object,
 statement, rows returned, and outcome. It is written through a separate connection, so a denied query is still
 logged. Analysts and department heads cannot read the log; admins review it weekly. Latest entries:
 {md_table(audit)}
-## 6. Test evidence (security_demo.py)
+## 7. Test evidence (security_demo.py)
 {pre(SEC, 64)}
-## 7. Security policy summary
+## 8. Security policy summary
 1. Least privilege: every person gets the lowest role that covers their work.
 2. No personal identifier leaves the warehouse in clear text. Reports are aggregated or use masked IDs.
 3. All connections are encrypted. The database and its backups are encrypted at rest, with keys stored separately.
@@ -423,9 +481,15 @@ You do not use the warehouse directly. You use the **dashboards** (Excel files) 
 `STU-****-118` (only the last three digits). Every access to the system is recorded.
 
 ## 4. Getting started
+**Your login.** The data team gives you your own **username and password**, privately. Never share them: each
+person has their own account, and what you can see depends on it. Five wrong passwords lock the account for
+15 minutes; the data team can unlock it or give you a new password. Change the first password yourself
+(portal menu "Change my password": at least 10 characters with a capital, a small letter, a digit and a symbol).
+
 1. Ask the data team for the dashboard files (or open them from the shared library drive). A web version of the same
-   dashboards runs in **Metabase**: open http://localhost:3000 on the library PC and choose the collection
-   "Group 9 - Library DW" (see the Dashboard Guide, section 6).
+   dashboards runs in **Metabase**: open http://localhost:3000 on the library PC, sign in with
+   `yourusername@group9.local` and your password, and open the dashboard you are given (see the Dashboard Guide,
+   section 6). A head of department sees only their own department there.
 2. Open the file in Excel. If a yellow bar says **Enable Editing**, click it. The files contain no macros and are safe.
 3. You arrive on the **Dashboard** sheet. Please do not edit the other sheets; they hold the data.
 
@@ -653,7 +717,7 @@ def team_report():
 * **Keep raw data in staging.** Being able to compare raw and clean values made debugging and the quality report easy.
 * **Make every rule traceable.** Rule ids shared by the code, the error log and the documentation let a reviewer
   follow any row from source to warehouse.
-* **Test what you claim.** Security and backup are proved by scripts (16/16 security scenarios, identical
+* **Test what you claim.** Security and backup are proved by scripts (21/21 security scenarios, identical
   restores), not just described.
 * **Choose charts for the reader.** Different scales need separate panels; a heat map answers "when" better than a
   table.

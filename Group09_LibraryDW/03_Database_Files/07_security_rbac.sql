@@ -9,6 +9,7 @@
 USE library_dw;   -- mysql-only
 
 -- ------------------------------------------------------------------ Part A: catalogue
+DROP TABLE IF EXISTS sec_user_credential;
 DROP TABLE IF EXISTS sec_role_permission;
 DROP TABLE IF EXISTS sec_app_user;
 
@@ -43,6 +44,21 @@ INSERT INTO sec_app_user VALUES ('lib_analyst',  'Library Data Analyst',        
 INSERT INTO sec_app_user VALUES ('director',     'Library Director',              'analyst',   NULL, 1);
 INSERT INTO sec_app_user VALUES ('head_cs',      'Head of Computer Science',      'dept_head', 1,    1);
 INSERT INTO sec_app_user VALUES ('head_eng',     'Head of Engineering',           'dept_head', 2,    1);
+
+-- Login credentials for the prototype access layer (in MySQL the server's own account
+-- passwords play this role). Only a salted PBKDF2-HMAC-SHA256 hash is stored - never the
+-- password. Filled by 07_Security_Documentation/scripts/manage_users.py init.
+CREATE TABLE sec_user_credential (
+    username          VARCHAR(40)  NOT NULL PRIMARY KEY,
+    password_salt     VARCHAR(64)  NOT NULL,      -- 16 random bytes, hex
+    password_hash     VARCHAR(128) NOT NULL,      -- PBKDF2-HMAC-SHA256, hex
+    hash_iterations   INTEGER      NOT NULL,
+    failed_attempts   INTEGER      NOT NULL DEFAULT 0,
+    locked_until      DATETIME,                   -- set after 5 wrong passwords (15 min)
+    password_changed  DATETIME     NOT NULL,
+    last_login        DATETIME,
+    FOREIGN KEY (username) REFERENCES sec_app_user (username)
+);
 
 CREATE TABLE IF NOT EXISTS sec_audit_log (
     audit_id          INTEGER      NOT NULL PRIMARY KEY,

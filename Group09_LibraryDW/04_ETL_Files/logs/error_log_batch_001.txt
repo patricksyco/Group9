@@ -1,5 +1,5 @@
 ====================================================================================================
-LIBRARY DW - ETL ERROR LOG   batch 1   mode FULL   started 2026-12-12 20:23:41   status SUCCESS
+LIBRARY DW - ETL ERROR LOG   batch 1   mode FULL   started 2026-12-18 21:48:43   status SUCCESS
 ====================================================================================================
 
 SUMMARY BY RULE
@@ -24,62 +24,62 @@ SUMMARY BY RULE
 DETAIL (first 5 events per source and rule; full list in table etl_error_log)
 ----------------------------------------------------------------------------------------------------
 time                sev      source        rule   record                    column           value                       action
-2026-12-12 20:24:08 WARNING  BOOK_LENDING  DQ-02  TransactionID=1082        Department       (blank)                     missing -> looked up from student master: HSC
-2026-12-12 20:24:08 WARNING  BOOK_LENDING  DQ-02  TransactionID=1141        Department       (blank)                     missing -> looked up from student master: ENG
-2026-12-12 20:24:08 WARNING  BOOK_LENDING  DQ-02  TransactionID=1170        Department       (blank)                     missing -> looked up from student master: ENG
-2026-12-12 20:24:08 WARNING  BOOK_LENDING  DQ-02  TransactionID=1213        Department       (blank)                     missing -> looked up from student master: BUS
-2026-12-12 20:24:08 WARNING  BOOK_LENDING  DQ-02  TransactionID=1241        Department       (blank)                     missing -> looked up from student master: ENG
-2026-12-12 20:24:08 ERROR    BOOK_LENDING  DQ-03  TransactionID=1546        CheckoutDate     31/02/2024                  row rejected: unparseable date
-2026-12-12 20:24:08 ERROR    BOOK_LENDING  DQ-03  TransactionID=4102        CheckoutDate     31/02/2024                  row rejected: unparseable date
-2026-12-12 20:24:08 ERROR    BOOK_LENDING  DQ-03  TransactionID=7700        CheckoutDate     31/02/2024                  row rejected: unparseable date
-2026-12-12 20:24:08 ERROR    BOOK_LENDING  DQ-03  TransactionID=8480        CheckoutDate     31/02/2024                  row rejected: unparseable date
-2026-12-12 20:24:08 ERROR    BOOK_LENDING  DQ-04  TransactionID=1163        ReturnDate       25-01-2024 -> 15-01-2024    row rejected: return before checkout
-2026-12-12 20:24:08 ERROR    BOOK_LENDING  DQ-04  TransactionID=1809        ReturnDate       14-03-2024 -> 09-03-2024    row rejected: return before checkout
-2026-12-12 20:24:08 ERROR    BOOK_LENDING  DQ-04  TransactionID=3413        ReturnDate       2024-09-21 -> 2024-08-23    row rejected: return before checkout
-2026-12-12 20:24:08 ERROR    BOOK_LENDING  DQ-04  TransactionID=4141        ReturnDate       2024-11-08 -> 2024-11-04    row rejected: return before checkout
-2026-12-12 20:24:08 ERROR    BOOK_LENDING  DQ-04  TransactionID=4414        ReturnDate       2024-12-22 -> 2024-11-23    row rejected: return before checkout
-2026-12-12 20:24:08 WARNING  BOOK_LENDING  DQ-06  TransactionID=1027        TransactionID    1027                        exact duplicate removed (kept first occurrence)
-2026-12-12 20:24:08 WARNING  BOOK_LENDING  DQ-06  TransactionID=1030        TransactionID    1030                        exact duplicate removed (kept first occurrence)
-2026-12-12 20:24:08 WARNING  BOOK_LENDING  DQ-06  TransactionID=1040        TransactionID    1040                        exact duplicate removed (kept first occurrence)
-2026-12-12 20:24:08 WARNING  BOOK_LENDING  DQ-06  TransactionID=1269        TransactionID    1269                        exact duplicate removed (kept first occurrence)
-2026-12-12 20:24:08 WARNING  BOOK_LENDING  DQ-06  TransactionID=1437        TransactionID    1437                        exact duplicate removed (kept first occurrence)
-2026-12-12 20:24:08 WARNING  BOOK_LENDING  DQ-07  TransactionID=1574        TransactionID    STU-****-079|978-1424778484 logical duplicate (same student, book, date) removed
-2026-12-12 20:24:08 WARNING  BOOK_LENDING  DQ-07  TransactionID=2803        TransactionID    STU-****-124|978-8533098004 logical duplicate (same student, book, date) removed
-2026-12-12 20:24:08 WARNING  BOOK_LENDING  DQ-07  TransactionID=3138        TransactionID    STU-****-013|978-8584824073 logical duplicate (same student, book, date) removed
-2026-12-12 20:24:08 WARNING  BOOK_LENDING  DQ-07  TransactionID=3643        TransactionID    STU-****-022|978-7562164614 logical duplicate (same student, book, date) removed
-2026-12-12 20:24:08 WARNING  BOOK_LENDING  DQ-07  TransactionID=5306        TransactionID    STU-****-045|978-7562164614 logical duplicate (same student, book, date) removed
-2026-12-12 20:24:08 WARNING  BOOK_LENDING  DQ-14  TransactionID=2305        StudentID        STU-2019-907                student not in registrar master -> created from transaction
-2026-12-12 20:24:08 WARNING  BOOK_LENDING  DQ-14  TransactionID=2347        StudentID        STU-2019-971                student not in registrar master -> created from transaction
-2026-12-12 20:24:08 WARNING  BOOK_LENDING  DQ-14  TransactionID=3509        StudentID        STU-2019-936                student not in registrar master -> created from transaction
-2026-12-12 20:24:08 WARNING  BOOK_LENDING  DQ-14  TransactionID=7340        StudentID        STU-2019-936                student not in registrar master -> created from transaction
-2026-12-12 20:24:08 WARNING  BOOK_LENDING  DQ-14  TransactionID=7928        StudentID        STU-2019-928                student not in registrar master -> created from transaction
-2026-12-12 20:24:08 WARNING  DIGITAL       DQ-06  2024_H1!row222            (whole row)      Journal of Operating System exact duplicate removed
-2026-12-12 20:24:08 WARNING  DIGITAL       DQ-06  2024_H1!row241            (whole row)      Introduction to Anatomy (e- exact duplicate removed
-2026-12-12 20:24:08 WARNING  DIGITAL       DQ-06  2024_H1!row276            (whole row)      Introduction to Machine Lea exact duplicate removed
-2026-12-12 20:24:08 WARNING  DIGITAL       DQ-06  2024_H1!row302            (whole row)      Journal of Structural Analy exact duplicate removed
-2026-12-12 20:24:08 WARNING  DIGITAL       DQ-06  2024_H1!row303            (whole row)      Review: Advances in Data Mi exact duplicate removed
-2026-12-12 20:24:08 ERROR    DIGITAL       DQ-15  2025!row95                DownloadCount    abc                         row rejected: download count not a positive integer
-2026-12-12 20:24:08 ERROR    DIGITAL       DQ-15  2026!row6268              DownloadCount    abc                         row rejected: download count not a positive integer
-2026-12-12 20:24:08 ERROR    DIGITAL       DQ-16  2024_H2!row115            DownloadCount    0                           row rejected: download count not a positive integer
-2026-12-12 20:24:08 ERROR    DIGITAL       DQ-16  2024_H2!row610            DownloadCount    0                           row rejected: download count not a positive integer
-2026-12-12 20:24:08 ERROR    DIGITAL       DQ-16  2024_H2!row886            DownloadCount    -3                          row rejected: download count not a positive integer
-2026-12-12 20:24:08 ERROR    DIGITAL       DQ-16  2024_H2!row2204           DownloadCount    0                           row rejected: download count not a positive integer
-2026-12-12 20:24:08 ERROR    DIGITAL       DQ-16  2025!row1496              DownloadCount    -3                          row rejected: download count not a positive integer
-2026-12-12 20:24:08 WARNING  ROOM_BOOKING  DQ-06  BookingID=5031            BookingID        5031                        exact duplicate removed (kept first occurrence)
-2026-12-12 20:24:08 WARNING  ROOM_BOOKING  DQ-06  BookingID=5053            BookingID        5053                        exact duplicate removed (kept first occurrence)
-2026-12-12 20:24:08 WARNING  ROOM_BOOKING  DQ-06  BookingID=5110            BookingID        5110                        exact duplicate removed (kept first occurrence)
-2026-12-12 20:24:08 WARNING  ROOM_BOOKING  DQ-06  BookingID=5120            BookingID        5120                        exact duplicate removed (kept first occurrence)
-2026-12-12 20:24:08 WARNING  ROOM_BOOKING  DQ-06  BookingID=5282            BookingID        5282                        exact duplicate removed (kept first occurrence)
-2026-12-12 20:24:08 WARNING  ROOM_BOOKING  DQ-08  BookingID=15516           (row)            same as BookingID=5334      near duplicate removed
-2026-12-12 20:24:08 WARNING  ROOM_BOOKING  DQ-08  BookingID=15558           (row)            same as BookingID=5725      near duplicate removed
-2026-12-12 20:24:08 WARNING  ROOM_BOOKING  DQ-08  BookingID=15596           (row)            same as BookingID=8878      near duplicate removed
-2026-12-12 20:24:08 WARNING  ROOM_BOOKING  DQ-08  BookingID=15565           (row)            same as BookingID=12259     near duplicate removed
-2026-12-12 20:24:08 WARNING  ROOM_BOOKING  DQ-08  BookingID=15517           (row)            same as BookingID=13013     near duplicate removed
-2026-12-12 20:24:08 ERROR    ROOM_BOOKING  DQ-11  BookingID=5702            RoomNumber       R999                        row rejected: room not in facilities register
-2026-12-12 20:24:08 ERROR    ROOM_BOOKING  DQ-11  BookingID=6722            RoomNumber       R999                        row rejected: room not in facilities register
-2026-12-12 20:24:08 ERROR    ROOM_BOOKING  DQ-15  BookingID=6000            DurationHours    two                         row rejected: not numeric
-2026-12-12 20:24:08 ERROR    ROOM_BOOKING  DQ-15  BookingID=8601            DurationHours    two                         row rejected: not numeric
-2026-12-12 20:24:08 ERROR    ROOM_BOOKING  DQ-15  BookingID=9959            DurationHours    two                         row rejected: not numeric
-2026-12-12 20:24:08 ERROR    ROOM_BOOKING  DQ-16  BookingID=6010            DurationHours    25                          row rejected: outside 0-12 h
-2026-12-12 20:24:08 ERROR    ROOM_BOOKING  DQ-16  BookingID=7831            DurationHours    -1                          row rejected: outside 0-12 h
-2026-12-12 20:24:08 ERROR    ROOM_BOOKING  DQ-16  BookingID=12562           DurationHours    -1                          row rejected: outside 0-12 h
+2026-12-18 21:49:12 WARNING  BOOK_LENDING  DQ-02  TransactionID=1082        Department       (blank)                     missing -> looked up from student master: HSC
+2026-12-18 21:49:12 WARNING  BOOK_LENDING  DQ-02  TransactionID=1141        Department       (blank)                     missing -> looked up from student master: ENG
+2026-12-18 21:49:12 WARNING  BOOK_LENDING  DQ-02  TransactionID=1170        Department       (blank)                     missing -> looked up from student master: ENG
+2026-12-18 21:49:12 WARNING  BOOK_LENDING  DQ-02  TransactionID=1213        Department       (blank)                     missing -> looked up from student master: BUS
+2026-12-18 21:49:12 WARNING  BOOK_LENDING  DQ-02  TransactionID=1241        Department       (blank)                     missing -> looked up from student master: ENG
+2026-12-18 21:49:12 ERROR    BOOK_LENDING  DQ-03  TransactionID=1546        CheckoutDate     31/02/2024                  row rejected: unparseable date
+2026-12-18 21:49:12 ERROR    BOOK_LENDING  DQ-03  TransactionID=4102        CheckoutDate     31/02/2024                  row rejected: unparseable date
+2026-12-18 21:49:12 ERROR    BOOK_LENDING  DQ-03  TransactionID=7700        CheckoutDate     31/02/2024                  row rejected: unparseable date
+2026-12-18 21:49:12 ERROR    BOOK_LENDING  DQ-03  TransactionID=8480        CheckoutDate     31/02/2024                  row rejected: unparseable date
+2026-12-18 21:49:12 ERROR    BOOK_LENDING  DQ-04  TransactionID=1163        ReturnDate       25-01-2024 -> 15-01-2024    row rejected: return before checkout
+2026-12-18 21:49:12 ERROR    BOOK_LENDING  DQ-04  TransactionID=1809        ReturnDate       14-03-2024 -> 09-03-2024    row rejected: return before checkout
+2026-12-18 21:49:12 ERROR    BOOK_LENDING  DQ-04  TransactionID=3413        ReturnDate       2024-09-21 -> 2024-08-23    row rejected: return before checkout
+2026-12-18 21:49:12 ERROR    BOOK_LENDING  DQ-04  TransactionID=4141        ReturnDate       2024-11-08 -> 2024-11-04    row rejected: return before checkout
+2026-12-18 21:49:12 ERROR    BOOK_LENDING  DQ-04  TransactionID=4414        ReturnDate       2024-12-22 -> 2024-11-23    row rejected: return before checkout
+2026-12-18 21:49:12 WARNING  BOOK_LENDING  DQ-06  TransactionID=1027        TransactionID    1027                        exact duplicate removed (kept first occurrence)
+2026-12-18 21:49:12 WARNING  BOOK_LENDING  DQ-06  TransactionID=1030        TransactionID    1030                        exact duplicate removed (kept first occurrence)
+2026-12-18 21:49:12 WARNING  BOOK_LENDING  DQ-06  TransactionID=1040        TransactionID    1040                        exact duplicate removed (kept first occurrence)
+2026-12-18 21:49:12 WARNING  BOOK_LENDING  DQ-06  TransactionID=1269        TransactionID    1269                        exact duplicate removed (kept first occurrence)
+2026-12-18 21:49:12 WARNING  BOOK_LENDING  DQ-06  TransactionID=1437        TransactionID    1437                        exact duplicate removed (kept first occurrence)
+2026-12-18 21:49:12 WARNING  BOOK_LENDING  DQ-07  TransactionID=1574        TransactionID    STU-****-079|978-1424778484 logical duplicate (same student, book, date) removed
+2026-12-18 21:49:12 WARNING  BOOK_LENDING  DQ-07  TransactionID=2803        TransactionID    STU-****-124|978-8533098004 logical duplicate (same student, book, date) removed
+2026-12-18 21:49:12 WARNING  BOOK_LENDING  DQ-07  TransactionID=3138        TransactionID    STU-****-013|978-8584824073 logical duplicate (same student, book, date) removed
+2026-12-18 21:49:12 WARNING  BOOK_LENDING  DQ-07  TransactionID=3643        TransactionID    STU-****-022|978-7562164614 logical duplicate (same student, book, date) removed
+2026-12-18 21:49:12 WARNING  BOOK_LENDING  DQ-07  TransactionID=5306        TransactionID    STU-****-045|978-7562164614 logical duplicate (same student, book, date) removed
+2026-12-18 21:49:12 WARNING  BOOK_LENDING  DQ-14  TransactionID=2305        StudentID        STU-2019-907                student not in registrar master -> created from transaction
+2026-12-18 21:49:12 WARNING  BOOK_LENDING  DQ-14  TransactionID=2347        StudentID        STU-2019-971                student not in registrar master -> created from transaction
+2026-12-18 21:49:12 WARNING  BOOK_LENDING  DQ-14  TransactionID=3509        StudentID        STU-2019-936                student not in registrar master -> created from transaction
+2026-12-18 21:49:12 WARNING  BOOK_LENDING  DQ-14  TransactionID=7340        StudentID        STU-2019-936                student not in registrar master -> created from transaction
+2026-12-18 21:49:12 WARNING  BOOK_LENDING  DQ-14  TransactionID=7928        StudentID        STU-2019-928                student not in registrar master -> created from transaction
+2026-12-18 21:49:12 WARNING  DIGITAL       DQ-06  2024_H1!row222            (whole row)      Journal of Operating System exact duplicate removed
+2026-12-18 21:49:12 WARNING  DIGITAL       DQ-06  2024_H1!row241            (whole row)      Introduction to Anatomy (e- exact duplicate removed
+2026-12-18 21:49:12 WARNING  DIGITAL       DQ-06  2024_H1!row276            (whole row)      Introduction to Machine Lea exact duplicate removed
+2026-12-18 21:49:12 WARNING  DIGITAL       DQ-06  2024_H1!row302            (whole row)      Journal of Structural Analy exact duplicate removed
+2026-12-18 21:49:12 WARNING  DIGITAL       DQ-06  2024_H1!row303            (whole row)      Review: Advances in Data Mi exact duplicate removed
+2026-12-18 21:49:12 ERROR    DIGITAL       DQ-15  2025!row95                DownloadCount    abc                         row rejected: download count not a positive integer
+2026-12-18 21:49:12 ERROR    DIGITAL       DQ-15  2026!row6268              DownloadCount    abc                         row rejected: download count not a positive integer
+2026-12-18 21:49:12 ERROR    DIGITAL       DQ-16  2024_H2!row115            DownloadCount    0                           row rejected: download count not a positive integer
+2026-12-18 21:49:12 ERROR    DIGITAL       DQ-16  2024_H2!row610            DownloadCount    0                           row rejected: download count not a positive integer
+2026-12-18 21:49:12 ERROR    DIGITAL       DQ-16  2024_H2!row886            DownloadCount    -3                          row rejected: download count not a positive integer
+2026-12-18 21:49:12 ERROR    DIGITAL       DQ-16  2024_H2!row2204           DownloadCount    0                           row rejected: download count not a positive integer
+2026-12-18 21:49:12 ERROR    DIGITAL       DQ-16  2025!row1496              DownloadCount    -3                          row rejected: download count not a positive integer
+2026-12-18 21:49:12 WARNING  ROOM_BOOKING  DQ-06  BookingID=5031            BookingID        5031                        exact duplicate removed (kept first occurrence)
+2026-12-18 21:49:12 WARNING  ROOM_BOOKING  DQ-06  BookingID=5053            BookingID        5053                        exact duplicate removed (kept first occurrence)
+2026-12-18 21:49:12 WARNING  ROOM_BOOKING  DQ-06  BookingID=5110            BookingID        5110                        exact duplicate removed (kept first occurrence)
+2026-12-18 21:49:12 WARNING  ROOM_BOOKING  DQ-06  BookingID=5120            BookingID        5120                        exact duplicate removed (kept first occurrence)
+2026-12-18 21:49:12 WARNING  ROOM_BOOKING  DQ-06  BookingID=5282            BookingID        5282                        exact duplicate removed (kept first occurrence)
+2026-12-18 21:49:12 WARNING  ROOM_BOOKING  DQ-08  BookingID=15516           (row)            same as BookingID=5334      near duplicate removed
+2026-12-18 21:49:12 WARNING  ROOM_BOOKING  DQ-08  BookingID=15558           (row)            same as BookingID=5725      near duplicate removed
+2026-12-18 21:49:12 WARNING  ROOM_BOOKING  DQ-08  BookingID=15596           (row)            same as BookingID=8878      near duplicate removed
+2026-12-18 21:49:12 WARNING  ROOM_BOOKING  DQ-08  BookingID=15565           (row)            same as BookingID=12259     near duplicate removed
+2026-12-18 21:49:12 WARNING  ROOM_BOOKING  DQ-08  BookingID=15517           (row)            same as BookingID=13013     near duplicate removed
+2026-12-18 21:49:12 ERROR    ROOM_BOOKING  DQ-11  BookingID=5702            RoomNumber       R999                        row rejected: room not in facilities register
+2026-12-18 21:49:12 ERROR    ROOM_BOOKING  DQ-11  BookingID=6722            RoomNumber       R999                        row rejected: room not in facilities register
+2026-12-18 21:49:12 ERROR    ROOM_BOOKING  DQ-15  BookingID=6000            DurationHours    two                         row rejected: not numeric
+2026-12-18 21:49:12 ERROR    ROOM_BOOKING  DQ-15  BookingID=8601            DurationHours    two                         row rejected: not numeric
+2026-12-18 21:49:12 ERROR    ROOM_BOOKING  DQ-15  BookingID=9959            DurationHours    two                         row rejected: not numeric
+2026-12-18 21:49:12 ERROR    ROOM_BOOKING  DQ-16  BookingID=6010            DurationHours    25                          row rejected: outside 0-12 h
+2026-12-18 21:49:12 ERROR    ROOM_BOOKING  DQ-16  BookingID=7831            DurationHours    -1                          row rejected: outside 0-12 h
+2026-12-18 21:49:12 ERROR    ROOM_BOOKING  DQ-16  BookingID=12562           DurationHours    -1                          row rejected: outside 0-12 h

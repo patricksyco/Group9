@@ -455,7 +455,8 @@ The heaviest query runs in about 0.2 s on the prototype (see query_results.xlsx,
 
 ## 9. Security, backup and scalability
 * **RBAC**: admin (everything), analyst (read-only on dims, facts and views), dept_head (only `my_*` views of their
-  department). Enforced by GRANTs in MySQL and by an engine-level authorizer in the prototype. 16/16 security tests pass.
+  department). Enforced by GRANTs in MySQL and by an engine-level authorizer in the prototype. Every user signs in with their
+  own password (salted PBKDF2 hash, lockout after 5 failures), also on Metabase. 21/21 security tests pass.
 * **Privacy**: pseudonymised students, masked IDs, the identity table is admin-only, and every reveal is audited.
 * **Encryption**: TLS required for all MySQL accounts (in transit); InnoDB encryption (MySQL) and AES-encrypted
   backups (at rest).

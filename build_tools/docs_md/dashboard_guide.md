@@ -112,9 +112,26 @@ The same three dashboards, plus an OLAP and analytics dashboard, are also availa
 | 3. Operational dashboard - library staff | Month | operational_dashboard.xlsx |
 | 4. OLAP and analytics - business questions | - | query_results.xlsx (Q02-Q22) |
 
+**Signing in.** Every Metabase dashboard needs a login: there are no public links. Each person signs in with
+their own e-mail-style login (`<username>@group9.local`) and the same password as the library portal. What
+appears after the login depends on the role:
+
+| Login | Role | Sees after signing in |
+|---|---|---|
+| `dw_admin@group9.local` | admin | everything, plus Metabase administration |
+| `director@group9.local`, `lib_analyst@group9.local` | analyst | dashboards 1-4; may write their own SQL questions |
+| `head_cs@group9.local` | head of department | only **My department - Computer Science** |
+| `head_eng@group9.local` | head of department | only **My department - Engineering** |
+
+A head of department's dashboard has the department fixed inside its SQL (not a filter), the group has no
+access to any other collection and may not write its own queries, so it cannot reach another department's data.
+A wrong password is refused, and a head who opens another dashboard's address gets "Sorry, you don't have
+permission to see that."
+
 **How to use:**
-1. Start Metabase (`06_Dashboards/metabase/start_metabase.ps1`) and open http://localhost:3000 in any browser.
-2. Open the collection **Group 9 - Library DW** and choose a dashboard.
+1. Start Metabase (`06_Dashboards/metabase/start_metabase.ps1`), open http://localhost:3000 in any browser and
+   sign in with your own login.
+2. Open the collection you are given (**Group 9 - Library DW** for analysts) and choose a dashboard.
 3. Change a filter (for example Department = Business). Every card updates at once.
 4. Hover over a bar or line point to see its exact value. Click a card title to open the question and its SQL.
 5. Use the download icon at the top right to save the dashboard as a PDF.
@@ -144,6 +161,12 @@ After each ETL run, `python setup_metabase.py --refresh` re-reads the warehouse.
 <img src="metabase_olap.png" width="400"/>
 
 <p class="caption">Metabase - OLAP and analytics dashboard</p>
+
+
+
+<img src="metabase_dept_computer.png" width="470"/>
+
+<p class="caption">Metabase - what head_cs sees after signing in: Computer Science only</p>
 
 
 ## 7. Good practice

@@ -9,11 +9,20 @@ What it does
   3. connects the snapshot as an SQLite database and syncs it;
   4. creates a "Group 9 - Library DW" collection with native-SQL questions;
   5. creates four dashboards (Executive, Department, Operational, OLAP & Analytics) with drop-down filters;
-  6. enables public links (read-only, no login) and writes them to metabase_links.json.
+  6. creates one Metabase account per warehouse user (sec_app_user), with the SAME password as the
+     library portal (07_Security_Documentation/scripts/user_credentials.json), and sets permissions:
+        dw_admin              -> Metabase administrator
+        director, lib_analyst -> group "DW Analysts": the four dashboards, may write their own SQL
+        head_cs, head_eng     -> group "Dept head - <department>": ONLY a dashboard of their own
+                                 department, no other collection and no ad-hoc queries
+     The built-in "All Users" group gets no collection access, so a user sees nothing they are
+     not granted.  Public (no-login) links are switched off: every dashboard needs a login.
+  7. writes the dashboard URLs and the account list (no passwords) to metabase_links.json.
 
 Usage (Metabase must be running, see start_metabase.ps1):
     python setup_metabase.py                 # first build
     python setup_metabase.py --refresh       # after an ETL run: re-copy the data and re-sync
+    python setup_metabase.py --accounts      # only (re)create the user accounts and permissions
 """
 from __future__ import annotations
 
@@ -35,6 +44,9 @@ WAREHOUSE = PKG / "03_Database_Files" / "library_dw.db"
 TOOLS = Path(r"D:\Bachelors\Data Mining\tools\metabase")
 SNAPSHOT = TOOLS / "data" / "library_dw_snapshot.db"
 LOGIN_FILE = TOOLS / "admin_login.json"          # local test credentials - kept outside the repository
+SEC_SCRIPTS = PKG / "07_Security_Documentation" / "scripts"
+EMAIL_DOMAIN = "group9.local"
+ANALYST_GROUP = "DW Analysts"
 URL = "http://localhost:3000"
 GROUP = "Group 9"
 MEMBERS = "HAKIZIMANA Daniel (26RP00437) · MUHIZI SHYAKA Patrick (26RP20491) · NIKUZWE Marie Mercie (26RP00265)"
@@ -394,19 +406,159 @@ GROUP BY dp.department_name ORDER BY overdue DESC""", "row",
     return {"executive": d_exec, "department": d_dept, "operational": d_ops, "olap": d_olap}
 
 
-def publish(dashboards):
-    api("PUT", "/setting/enable-public-sharing", json={"value": True})
-    links = {}
-    for name, did in dashboards.items():
-        res = api("POST", f"/dashboard/{did}/public_link")
-        links[name] = {"id": did, "app_url": f"{URL}/dashboard/{did}", "public_url": f"{URL}/public/dashboard/{res['uuid']}"}
-    (HERE / "metabase_links.json").write_text(json.dumps(links, indent=1))
-    return links
+def child_collection(name, description):
+    for c in api("GET", "/collection"):
+        if c.get("name") == name and not c.get("archived"):
+            for it in api("GET", f"/collection/{c['id']}/items").get("data", []):
+                if it["model"] in ("card", "dashboard"):
+                    api("PUT", f"/{it['model']}/{it['id']}", json={"archived": True})
+            return c["id"]
+    return api("POST", "/collection", json={"name": name, "description": description})["id"]
+
+
+def build_my_department(db, dept):
+    """Dashboard for ONE head of department: the department is fixed in the SQL, not a filter,
+    so the head cannot switch to another department (row-level security in Metabase OSS)."""
+    coll = child_collection(f"Department - {dept}", f"Library usage of {dept} only (head of department)")
+    lit = "'" + dept.replace("'", "''") + "'"
+    w = sqlite3.connect(SNAPSHOT)
+    years = [r[0] for r in w.execute("SELECT DISTINCT year_num FROM v_usage_cube ORDER BY 1")]
+    w.close()
+    YEAR = tag("year", "Year", "number", years[-1])
+    sel = f"department_name = {lit} AND year_num = {{{{year}}}}"
+    svc = ("SUM(CASE WHEN service_type='Physical Loan' THEN activity_count ELSE 0 END) AS physical_loans, "
+           "SUM(CASE WHEN service_type='Digital Download' THEN activity_count ELSE 0 END) AS digital_downloads, "
+           "SUM(CASE WHEN service_type='Room Booking' THEN activity_count ELSE 0 END) AS room_bookings")
+    k = {}
+    for key, label, expr in [("loans", "Physical loans", "SUM(CASE WHEN service_type='Physical Loan' THEN activity_count ELSE 0 END)"),
+                             ("dl", "Digital downloads", "SUM(CASE WHEN service_type='Digital Download' THEN activity_count ELSE 0 END)"),
+                             ("bk", "Room bookings", "SUM(CASE WHEN service_type='Room Booking' THEN activity_count ELSE 0 END)")]:
+        k[key] = card(db, coll, label, f"SELECT {expr} AS value FROM v_usage_cube WHERE {sel}", "scalar", {}, YEAR)
+    k["days"] = card(db, coll, "Average loan days", "SELECT ROUND(AVG(loan_duration_days), 1) AS avg_loan_days "
+                     f"FROM v_loan_detail WHERE is_returned = 1 AND {sel}", "scalar", {}, YEAR)
+    monq = f"SELECT month_num, month_name, {svc} FROM v_usage_cube WHERE {sel} GROUP BY month_num, month_name ORDER BY month_num"
+    mon = card(db, coll, "Loans and room bookings by month", monq, "bar",
+               graph("month_name", ["physical_loans", "room_bookings"], [BLUE, AQUA], ["Loans", "Room bookings"], "Month", ""), YEAR)
+    mdl = card(db, coll, "Digital downloads by month", monq, "bar",
+               graph("month_name", ["digital_downloads"], [ORANGE], ["Downloads"], "Month", ""), YEAR)
+    books = card(db, coll, "Loans by book category", "SELECT book_category, COUNT(*) AS loans, SUM(is_overdue) AS overdue "
+                 f"FROM v_loan_detail WHERE {sel} GROUP BY book_category ORDER BY loans DESC", "row",
+                 graph("book_category", ["loans", "overdue"], [BLUE, RED], ["Loans", "Overdue"], "", "", values=True), YEAR)
+    res = card(db, coll, "Downloads by e-resource type", "SELECT resource_type, SUM(download_count) AS downloads "
+               f"FROM v_digital_usage_detail WHERE {sel} GROUP BY resource_type ORDER BY downloads DESC", "row",
+               graph("resource_type", ["downloads"], [ORANGE], ["Downloads"], "", "", values=True), YEAR)
+    rooms = card(db, coll, "Room bookings by room type", "SELECT room_type, COUNT(*) AS bookings, "
+                 f"ROUND(SUM(duration_hours)) AS hours FROM v_room_booking_detail WHERE {sel} GROUP BY room_type ORDER BY bookings DESC",
+                 "row", graph("room_type", ["bookings"], [AQUA], ["Bookings"], "", "", values=True), YEAR)
+    p_year = param("year", "Year", "year", "number/=", years[-1], years)
+    y = {"year": "year"}
+    did = dashboard(coll, f"My department - {dept}", f"{dept} only - choose a year", [p_year], [
+        (header(f"My department - {dept}", f"Signed-in head of department view: only **{dept}** data is shown. "
+                "Choose a **Year** above.", 5),),
+        (k["loans"], 2, 0, 6, 3, y), (k["dl"], 2, 6, 6, 3, y), (k["bk"], 2, 12, 6, 3, y), (k["days"], 2, 18, 6, 3, y),
+        (mon, 5, 0, 12, 7, y), (mdl, 5, 12, 12, 7, y),
+        (books, 12, 0, 8, 6, y), (res, 12, 8, 8, 6, y), (rooms, 12, 16, 8, 6, y),
+    ])
+    return coll, did
+
+
+def warehouse_accounts():
+    """(username, full_name, role, department) from the warehouse security catalogue."""
+    w = sqlite3.connect(WAREHOUSE)
+    rows = w.execute("SELECT u.username, u.full_name, u.role_name, d.department_name FROM sec_app_user u "
+                     "LEFT JOIN dim_department d ON d.department_key = u.department_key WHERE u.is_active = 1 "
+                     "ORDER BY u.username").fetchall()
+    w.close()
+    return rows
+
+
+def group_id(name):
+    for g in api("GET", "/permissions/group"):
+        if g["name"] == name:
+            return g["id"]
+    return api("POST", "/permissions/group", json={"name": name})["id"]
+
+
+def upsert_user(username, full_name, password, superuser, groups):
+    email = f"{username}@{EMAIL_DOMAIN}"
+    found = [u for u in api("GET", "/user", params={"include_deactivated": "true"})["data"] if u["email"] == email]
+    if found:
+        uid = found[0]["id"]
+        if not found[0].get("is_active", True):
+            api("PUT", f"/user/{uid}/reactivate")
+        api("PUT", f"/user/{uid}/password", json={"password": password})
+    else:
+        uid = api("POST", "/user", json={"first_name": full_name, "last_name": f"({username})", "email": email,
+                                        "password": password})["id"]
+    api("PUT", f"/user/{uid}", json={"is_superuser": superuser})
+    have = {m["group_id"] for m in api("GET", "/permissions/membership").get(str(uid), [])}
+    for gid in groups:
+        if gid not in have:
+            api("POST", "/permissions/membership", json={"group_id": gid, "user_id": uid})
+    return email
+
+
+def setup_accounts(db, main_coll, dept_colls):
+    """Users, groups, data permissions and collection permissions (least privilege)."""
+    sys.path.insert(0, str(SEC_SCRIPTS))
+    import manage_users  # noqa: E402
+    creds = manage_users.load() or manage_users.init()
+    all_users = [g["id"] for g in api("GET", "/permissions/group") if g.get("magic_group_type") == "all-internal-users"][0]
+    analysts = group_id(ANALYST_GROUP)
+    dept_groups = {dept: group_id(f"Dept head - {dept}") for dept in dept_colls}
+
+    accounts = []
+    for username, full_name, role, dept in warehouse_accounts():
+        if username not in creds:
+            continue
+        groups = [analysts] if role == "analyst" else [dept_groups[dept]] if role == "dept_head" and dept in dept_groups else []
+        email = upsert_user(username, full_name, creds[username], role == "admin", groups)
+        sees = ("everything (Metabase administrator)" if role == "admin" else
+                "dashboards 1-4, may write SQL" if role == "analyst" else f"My department - {dept} only")
+        accounts.append({"username": username, "metabase_login": email, "role": role, "sees": sees})
+
+    # data permissions: nobody but analysts/admins may write ad-hoc queries
+    graph_ = api("GET", "/permissions/graph")
+    dbs = {d for grp in graph_["groups"].values() for d in grp}
+    groups = {str(all_users): {d: {"view-data": "unrestricted", "create-queries": "no"} for d in dbs},
+              str(analysts): {str(db): {"view-data": "unrestricted", "create-queries": "query-builder-and-native"}}}
+    for gid in dept_groups.values():
+        groups[str(gid)] = {str(db): {"view-data": "unrestricted", "create-queries": "no"}}
+    api("PUT", "/permissions/graph", json={"revision": graph_["revision"], "groups": groups})
+
+    # collection permissions: All Users see nothing; each group sees only its collection
+    cgraph = api("GET", "/collection/graph")
+    colls = [c["id"] for c in api("GET", "/collection") if isinstance(c["id"], int) and not c.get("personal_owner_id")]
+    cg = {str(all_users): {"root": "none", **{str(c): "none" for c in colls}},
+          str(analysts): {"root": "none", **{str(c): "none" for c in colls}, str(main_coll): "read"}}
+    for dept, gid in dept_groups.items():
+        cg[str(gid)] = {"root": "none", **{str(c): "none" for c in colls}, str(dept_colls[dept]): "read"}
+    api("PUT", "/collection/graph", json={"revision": cgraph["revision"], "groups": cg})
+    return accounts
+
+
+def disable_public_links(dashboard_ids):
+    for did in dashboard_ids:
+        try:
+            api("DELETE", f"/dashboard/{did}/public_link")
+        except RuntimeError:
+            pass
+    api("PUT", "/setting/enable-public-sharing", json={"value": False})
+
+
+def publish(dashboards, accounts):
+    links = {name: {"id": did, "app_url": f"{URL}/dashboard/{did}"} for name, did in dashboards.items()}
+    out = {"login_url": URL, "note": "Every dashboard requires a Metabase login. Passwords: "
+           "07_Security_Documentation/scripts/user_credentials.json (git-ignored) - "
+           "python manage_users.py show", "dashboards": links, "accounts": accounts}
+    (HERE / "metabase_links.json").write_text(json.dumps(out, indent=1))
+    return out
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--refresh", action="store_true", help="re-copy the warehouse and re-sync only")
+    ap.add_argument("--accounts", action="store_true", help="only (re)create user accounts and permissions")
     a = ap.parse_args()
     snapshot()
     login()
@@ -416,12 +568,23 @@ def main():
         print("Snapshot refreshed and Metabase re-synced.")
         return
     coll = collection_id()
-    for c in api("GET", f"/collection/{coll}/items").get("data", []):     # rebuild cleanly
-        if c["model"] in ("card", "dashboard"):
-            api("PUT", f"/{c['model']}/{c['id']}", json={"archived": True})
-    boards = build(db, coll)
-    links = publish(boards)
-    print(json.dumps(links, indent=1))
+    heads = sorted({dept for _, _, role, dept in warehouse_accounts() if role == "dept_head" and dept})
+    if a.accounts:
+        prev = json.loads((HERE / "metabase_links.json").read_text())
+        boards = {k: v["id"] for k, v in prev["dashboards"].items()}
+        dept_colls = {d: c["id"] for d in heads for c in api("GET", "/collection")
+                      if c.get("name") == f"Department - {d}" and not c.get("archived")}
+    else:
+        for c in api("GET", f"/collection/{coll}/items").get("data", []):     # rebuild cleanly
+            if c["model"] in ("card", "dashboard"):
+                api("PUT", f"/{c['model']}/{c['id']}", json={"archived": True})
+        boards = build(db, coll)
+        dept_colls = {}
+        for i, dept in enumerate(heads):
+            dept_colls[dept], boards[f"dept_{dept.split()[0].lower()}"] = build_my_department(db, dept)
+    accounts = setup_accounts(db, coll, dept_colls)
+    disable_public_links(boards.values())
+    print(json.dumps(publish(boards, accounts), indent=1))
 
 
 if __name__ == "__main__":

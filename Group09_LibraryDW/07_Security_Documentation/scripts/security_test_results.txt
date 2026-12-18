@@ -18,7 +18,7 @@ SECURITY TEST RESULTS - Library DW (SQLite prototype, engine-level authorizer)
 
 [PASS] lib_analyst  Analyst tries to delete fact rows (read-only role)
         SQL: DELETE FROM fact_book_loan WHERE loan_key = 1
-        expected DENIED, got DENIED: lib_analyst (analyst): write action 9 on fact_book_loan
+        expected DENIED, got DENIED: lib_analyst (analyst): DELETE on fact_book_loan (read-only role)
 
 [PASS] lib_analyst  Analyst tries to read the audit log
         SQL: SELECT * FROM sec_audit_log
@@ -50,7 +50,7 @@ SECURITY TEST RESULTS - Library DW (SQLite prototype, engine-level authorizer)
 
 [PASS] dw_admin     Admin reads the audit log
         SQL: SELECT action, outcome, COUNT(*) FROM sec_audit_log GROUP BY action, outcome
-        expected ALLOWED, got ALLOWED: 4 rows; first: [('DENIED', 'DENIED', 6), ('ETL', 'ALLOWED', 2)]
+        expected ALLOWED, got ALLOWED: 5 rows; first: [('DENIED', 'DENIED', 6), ('ETL', 'ALLOWED', 2)]
 
 [PASS] dw_admin     reveal_student(1) - unmask a pseudonymised student
         expected ALLOWED, got ALLOWED: student_key 1 -> STU-****001 (shown masked here)
@@ -59,20 +59,35 @@ SECURITY TEST RESULTS - Library DW (SQLite prototype, engine-level authorizer)
         expected DENIED, got DENIED: only admin may reveal student identities
 
 [PASS] intruder     unknown user cannot open a session (LOGIN DENIED audited)
+        denied: invalid username or password
 
-RESULT: 16/16 scenarios behaved as the policy requires
+[PASS] lib_analyst  correct username + wrong password is refused
+        denied: invalid username or password
+
+[PASS] head_cs      another user's password does not work (credentials are per user)
+        denied: invalid username or password
+
+[PASS] head_eng     after 5 wrong passwords the account is locked (right password refused)
+        denied: account locked until 2026-12-18 22:05:59 after 5 failed logins
+
+[PASS] head_eng     admin unlocks the account -> the user can sign in again
+
+[PASS] lib_analyst  analyst cannot reset another user's password
+        denied: only admin may reset passwords
+
+RESULT: 21/21 scenarios behaved as the policy requires
 
 LAST 12 AUDIT LOG ENTRIES (sec_audit_log)
 ------------------------------------------------------------------------------------------
-33 | 2026-12-12 20:25:09 | intruder |  | LOGIN | DENIED |  | 
-32 | 2026-12-12 20:25:09 | lib_analyst | analyst | DENIED | DENIED | 0 | reveal 1
-31 | 2026-12-12 20:25:09 | lib_analyst | analyst | LOGIN | ALLOWED |  | 
-30 | 2026-12-12 20:25:09 | dw_admin | admin | REVEAL | ALLOWED | 1 | student_key=1
-29 | 2026-12-12 20:25:09 | dw_admin | admin | LOGIN | ALLOWED |  | 
-28 | 2026-12-12 20:25:09 | dw_admin | admin | QUERY | ALLOWED | 4 | SELECT action, outcome, COUNT(*) FROM sec_audit_log GROUP BY
-27 | 2026-12-12 20:25:09 | dw_admin | admin | LOGIN | ALLOWED |  | 
-26 | 2026-12-12 20:25:09 | dw_admin | admin | QUERY | ALLOWED | 1 | SELECT COUNT(*) FROM sec_student_identity
-25 | 2026-12-12 20:25:09 | dw_admin | admin | LOGIN | ALLOWED |  | 
-24 | 2026-12-12 20:25:09 | head_eng | dept_head | QUERY | ALLOWED | 1 | SELECT department_name, COUNT(*), MIN(student_id_masked) FRO
-23 | 2026-12-12 20:25:09 | head_eng | dept_head | LOGIN | ALLOWED |  | 
-22 | 2026-12-12 20:25:09 | head_cs | dept_head | DENIED | DENIED | 0 | SELECT department_name, COUNT(*) FROM v_usage_cube GROUP BY 
+48 | 2026-12-18 21:51:03 | lib_analyst | analyst | DENIED | DENIED | 0 | reset passwords head_cs
+47 | 2026-12-18 21:51:03 | lib_analyst | analyst | LOGIN | ALLOWED |  | 
+46 | 2026-12-18 21:51:02 | head_eng | dept_head | LOGIN | ALLOWED |  | 
+45 | 2026-12-18 21:51:01 | dw_admin | admin | UNLOCK | ALLOWED | 1 | account unlocked by admin
+44 | 2026-12-18 21:51:01 | dw_admin | admin | LOGIN | ALLOWED |  | 
+43 | 2026-12-18 21:50:59 | head_eng | dept_head | LOGIN | DENIED |  | account locked until 2026-12-18 22:05:59
+42 | 2026-12-18 21:50:59 | head_eng | dept_head | LOGIN | DENIED |  | wrong password (5/5), locked until 2026-12-18 22:05:59
+41 | 2026-12-18 21:50:58 | head_eng | dept_head | LOGIN | DENIED |  | wrong password (4/5)
+40 | 2026-12-18 21:50:57 | head_eng | dept_head | LOGIN | DENIED |  | wrong password (3/5)
+39 | 2026-12-18 21:50:56 | head_eng | dept_head | LOGIN | DENIED |  | wrong password (2/5)
+38 | 2026-12-18 21:50:55 | head_eng | dept_head | LOGIN | DENIED |  | wrong password (1/5)
+37 | 2026-12-18 21:50:54 | head_cs | dept_head | LOGIN | DENIED |  | wrong password (1/5)

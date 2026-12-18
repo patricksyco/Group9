@@ -1,10 +1,10 @@
-2026-12-12 20:23:41,280 INFO    === batch 1  mode=full  cutoff=2026-10-31  db=library_dw.db
-2026-12-12 20:23:57,375 INFO    Extracted to staging: {'BOOK_LENDING': 9573, 'DIGITAL': 23540, 'ROOM_BOOKING': 10812} (+ 840 students, 152 catalogue books, 12 rooms)
-2026-12-12 20:23:59,226 INFO    Loans: 9573 raw -> 9091 clean
-2026-12-12 20:24:01,243 INFO    Digital: 23540 raw -> 22032 clean (imputed reading time on 3917 rows, averages {'Article': 40.5, 'E-book': 74.3, 'Journal': 74.8})
-2026-12-12 20:24:04,916 INFO    Rooms: 10812 raw -> 9959 clean (95 near duplicates)
-2026-12-12 20:24:05,279 INFO    DDL 07_security_rbac.sql   17 statements
-2026-12-12 20:24:05,528 INFO    dim_student: 845 new rows (0 SCD-2 changes)
-2026-12-12 20:24:08,068 INFO    Load stats: {'fact_book_loan_inserted': 9091, 'fact_book_loan_updated': 0, 'fact_digital_usage_inserted': 22032, 'fact_room_booking_inserted': 9959}
-2026-12-12 20:24:08,158 INFO    Post-load validation passed (FK integrity, uniqueness, keys, SCD consistency)
-2026-12-12 20:24:08,217 INFO    Batch 1 SUCCESS in 26.9s: extracted={'BOOK_LENDING': 9573, 'DIGITAL': 23540, 'ROOM_BOOKING': 10812} loaded=41082 rejected=33 warnings=992
+2026-12-18 21:48:43,882 INFO    === batch 1  mode=full  cutoff=2026-10-31  db=library_dw.db
+2026-12-18 21:48:59,080 INFO    Extracted to staging: {'BOOK_LENDING': 9573, 'DIGITAL': 23540, 'ROOM_BOOKING': 10812} (+ 840 students, 152 catalogue books, 12 rooms)
+2026-12-18 21:49:02,054 INFO    Loans: 9573 raw -> 9091 clean
+2026-12-18 21:49:04,444 INFO    Digital: 23540 raw -> 22032 clean (imputed reading time on 3917 rows, averages {'Article': 40.5, 'E-book': 74.3, 'Journal': 74.8})
+2026-12-18 21:49:08,968 INFO    Rooms: 10812 raw -> 9959 clean (95 near duplicates)
+2026-12-18 21:49:09,337 INFO    DDL 07_security_rbac.sql   19 statements
+2026-12-18 21:49:09,703 INFO    dim_student: 845 new rows (0 SCD-2 changes)
+2026-12-18 21:49:12,338 INFO    Load stats: {'fact_book_loan_inserted': 9091, 'fact_book_loan_updated': 0, 'fact_digital_usage_inserted': 22032, 'fact_room_booking_inserted': 9959}
+2026-12-18 21:49:12,506 INFO    Post-load validation passed (FK integrity, uniqueness, keys, SCD consistency)
+2026-12-18 21:49:12,645 INFO    Batch 1 SUCCESS in 28.8s: extracted={'BOOK_LENDING': 9573, 'DIGITAL': 23540, 'ROOM_BOOKING': 10812} loaded=41082 rejected=33 warnings=992

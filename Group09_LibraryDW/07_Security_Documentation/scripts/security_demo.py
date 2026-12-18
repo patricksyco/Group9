@@ -8,7 +8,14 @@ security_test_results.txt (used as evidence in security_implementation.pdf).
 import sqlite3
 from pathlib import Path
 
-from security_layer import DB, AccessDenied, SecureSession
+import manage_users
+from security_layer import DB, MAX_FAILED_LOGINS, AccessDenied, SecureSession
+
+CREDS = manage_users.init()            # make sure every account has a password (user_credentials.json)
+
+
+def login(user: str, password: str | None = None) -> SecureSession:
+    return SecureSession(user, CREDS[user] if password is None else password)
 
 OUT = Path(__file__).resolve().parent / "security_test_results.txt"
 
@@ -47,7 +54,7 @@ def main():
     lines = ["SECURITY TEST RESULTS - Library DW (SQLite prototype, engine-level authorizer)", "=" * 90]
     passed = 0
     for user, desc, sql, expected in SCENARIOS:
-        s = SecureSession(user)
+        s = login(user)
         try:
             cols, rows = s.query(sql)
             outcome, detail = "ALLOWED", f"{len(rows)} rows; first: {rows[:2]}"
@@ -61,7 +68,7 @@ def main():
                   f"        expected {expected}, got {outcome}: {detail[:160]}", ""]
     # identity reveal
     for user, expected in [("dw_admin", "ALLOWED"), ("lib_analyst", "DENIED")]:
-        s = SecureSession(user)
+        s = login(user)
         try:
             sid = s.reveal_student(1)
             outcome, detail = "ALLOWED", f"student_key 1 -> {sid[:4]}****{sid[-3:]} (shown masked here)"
@@ -72,13 +79,52 @@ def main():
         passed += ok
         lines += [f"[{'PASS' if ok else 'FAIL'}] {user:<12} reveal_student(1) - unmask a pseudonymised student",
                   f"        expected {expected}, got {outcome}: {detail}", ""]
+    # ---- authentication
+    def expect_denied(desc, fn):
+        nonlocal passed
+        try:
+            fn().close()
+            lines.extend([f"[FAIL] {desc}", ""])
+        except AccessDenied as e:
+            passed += 1
+            lines.extend([f"[PASS] {desc}", f"        denied: {e}", ""])
+
+    auth_tests = 0
+    expect_denied("intruder     unknown user cannot open a session (LOGIN DENIED audited)",
+                  lambda: SecureSession("intruder", "Whatever#2026")); auth_tests += 1
+    expect_denied("lib_analyst  correct username + wrong password is refused",
+                  lambda: login("lib_analyst", "Wrong#Password1")); auth_tests += 1
+    expect_denied("head_cs      another user's password does not work (credentials are per user)",
+                  lambda: login("head_cs", CREDS["head_eng"])); auth_tests += 1
+    # lockout: MAX_FAILED_LOGINS wrong passwords lock the account, even the right password is then refused
+    for _ in range(MAX_FAILED_LOGINS):
+        try:
+            login("head_eng", "Guess#123456")
+        except AccessDenied:
+            pass
+    expect_denied(f"head_eng     after {MAX_FAILED_LOGINS} wrong passwords the account is locked (right password refused)",
+                  lambda: login("head_eng")); auth_tests += 1
+    a = login("dw_admin")
+    a.admin_unlock("head_eng")
+    a.close()
     try:
-        SecureSession("intruder")
-        lines.append("[FAIL] unknown user was allowed to log in")
-    except AccessDenied:
+        login("head_eng").close()
         passed += 1
-        lines += ["[PASS] intruder     unknown user cannot open a session (LOGIN DENIED audited)", ""]
-    total = len(SCENARIOS) + 3
+        lines += ["[PASS] head_eng     admin unlocks the account -> the user can sign in again", ""]
+    except AccessDenied as e:
+        lines += [f"[FAIL] head_eng     still locked after admin unlock: {e}", ""]
+    auth_tests += 1
+    try:
+        an = login("lib_analyst")
+        an.admin_reset_password("head_cs", "Hijack#Pass2026")
+        lines += ["[FAIL] lib_analyst  analyst could reset another user's password", ""]
+    except AccessDenied as e:
+        passed += 1
+        lines += ["[PASS] lib_analyst  analyst cannot reset another user's password", f"        denied: {e}", ""]
+    finally:
+        an.close()
+    auth_tests += 1
+    total = len(SCENARIOS) + 2 + auth_tests
     lines.append(f"RESULT: {passed}/{total} scenarios behaved as the policy requires")
     c = sqlite3.connect(DB)
     lines += ["", "LAST 12 AUDIT LOG ENTRIES (sec_audit_log)", "-" * 90]

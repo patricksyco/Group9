@@ -85,16 +85,16 @@ The test runs weekly after the full backup. Result of the last run:
 ```
 RESTORE TEST - Library DW
 ==========================================================================================
-run at 2026-12-12 20:25:10
+run at 2026-12-18 21:51:04
 
-TEST 1  full backup full_20261212_202510.db.gz.enc: 10,170,368 bytes -> 4,003,020 stored (gzip + AES), 0.95 s
-        restore time 0.53 s; 19 tables compared (row counts + SHA-256 of content): IDENTICAL - PASS
+TEST 1  full backup full_20261218_215105.db.gz.enc: 10,186,752 bytes -> 4,005,752 stored (gzip + AES), 2.11 s
+        restore time 1.34 s; 20 tables compared (row counts + SHA-256 of content): IDENTICAL - PASS
 
-TEST 2  point-in-time chain: full backup as of batch 1 + incremental incremental_20261212_202513.json.gz.enc (batches 2..2: {'fact_book_loan': 418, 'fact_digital_usage': 1254, 'fact_room_booking': 535})
-        applied ['full_20261212_202512.db.gz.enc', 'incremental_20261212_202513.json.gz.enc']
-        restore time 0.85 s; result vs live warehouse: IDENTICAL - PASS
+TEST 2  point-in-time chain: full backup as of batch 1 + incremental incremental_20261218_215113.json.gz.enc (batches 2..2: {'fact_book_loan': 418, 'fact_digital_usage': 1254, 'fact_room_booking': 535})
+        applied ['full_20261218_215110.db.gz.enc', 'incremental_20261218_215113.json.gz.enc']
+        restore time 1.99 s; result vs live warehouse: IDENTICAL - PASS
 
-TEST 3  corrupted backup file rejected before restore - PASS (tampered_full_20261212_202510.db.gz.enc: file checksum mismatch - backup corrupted)
+TEST 3  corrupted backup file rejected before restore - PASS (tampered_full_20261218_215105.db.gz.enc: file checksum mismatch - backup corrupted)
 
 TABLE FINGERPRINTS (rows, content hash) of the live warehouse
 ------------------------------------------------------------------------------------------
@@ -107,16 +107,17 @@ TABLE FINGERPRINTS (rows, content hash) of the live warehouse
   dim_student                      846 rows  cd3b60a7e063b078
   dim_time_slot                      9 rows  6eb73dc42450cb37
   dim_user_type                      4 rows  460835e1bc6e58ca
-  etl_batch_log                      2 rows  d0c22f44f7ac82b2
+  etl_batch_log                      2 rows  33041fc67a634400
   etl_dq_metrics                    48 rows  41afa4d212982ed2
-  etl_error_log                  2,084 rows  346d4d942fe15c1c
-  etl_watermark                      3 rows  7dc2eccf7a810c8c
-  fact_book_loan                 9,365 rows  63a7545261ad3188
+  etl_error_log                  2,084 rows  6fb40bffaedbff0a
+  etl_watermark                      3 rows  d54bc6a30f59d5cb
+  fact_book_loan                 9,365 rows  1bc710f8b1e4b438
   fact_digital_usage            23,286 rows  752695171862c94f
   fact_room_booking             10,494 rows  7157e9bff7fe1d73
   sec_app_user                       5 rows  2815a2c0b516cc64
   sec_role_permission                7 rows  8223199f251458b8
   sec_student_identity             845 rows  3da824d9f55ffe53
+  sec_user_credential                5 rows  69263cd7f082145f
 
 OVERALL: PASS
 ```

@@ -60,9 +60,15 @@ You do not use the warehouse directly. You use the **dashboards** (Excel files) 
 `STU-****-118` (only the last three digits). Every access to the system is recorded.
 
 ## 4. Getting started
+**Your login.** The data team gives you your own **username and password**, privately. Never share them: each
+person has their own account, and what you can see depends on it. Five wrong passwords lock the account for
+15 minutes; the data team can unlock it or give you a new password. Change the first password yourself
+(portal menu "Change my password": at least 10 characters with a capital, a small letter, a digit and a symbol).
+
 1. Ask the data team for the dashboard files (or open them from the shared library drive). A web version of the same
-   dashboards runs in **Metabase**: open http://localhost:3000 on the library PC and choose the collection
-   "Group 9 - Library DW" (see the Dashboard Guide, section 6).
+   dashboards runs in **Metabase**: open http://localhost:3000 on the library PC, sign in with
+   `yourusername@group9.local` and your password, and open the dashboard you are given (see the Dashboard Guide,
+   section 6). A head of department sees only their own department there.
 2. Open the file in Excel. If a yellow bar says **Enable Editing**, click it. The files contain no macros and are safe.
 3. You arrive on the **Dashboard** sheet. Please do not edit the other sheets; they hold the data.
 

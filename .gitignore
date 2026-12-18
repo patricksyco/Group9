@@ -1,5 +1,6 @@
 # secrets and private backups - never commit
 **/backup.key
+**/user_credentials.json
 **/backups/
 **/restored_library_dw.db
 # build noise

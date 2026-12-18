@@ -16,7 +16,7 @@
 ## 1. Overview
 | Control | MySQL 8 production design | SQLite prototype (delivered, tested) |
 |---|---|---|
-| Authentication | Named accounts, `REQUIRE SSL`, university identity provider | `sec_app_user` (active flag) checked at session start |
+| Authentication | Named accounts with passwords, `REQUIRE SSL`, university identity provider | Username + password per user; salted PBKDF2 hash in `sec_user_credential`; lockout after 5 failures |
 | Authorisation (RBAC) | Roles + GRANTs (`07_security_rbac.sql`) | Engine-level **authorizer callback** (`security_layer.py`) |
 | Row-level security | DEFINER views filtered by `CURRENT_USER()` | Session views pinned to the user's department |
 | Data masking / pseudonymisation | Same tables: hash + masked ID, identity table admin-only | Same |
@@ -58,7 +58,22 @@ database engine, after parsing. Sub-queries, aliases or views cannot bypass it (
 * Reads of `sec_*`, `stg_*`, `etl_*` are denied for non-admins, whether direct or hidden in a sub-query.
 * Department heads may name only `my_*` views and `dim_date`.
 
-## 4. Encryption
+## 4. Authentication (sign-in)
+Every session starts with a username **and** a password: `SecureSession(username, password)`.
+1. The account must exist in `sec_app_user` and be active.
+2. The password is hashed with the stored salt (PBKDF2-HMAC-SHA256, 310,000 iterations) and compared in constant
+   time (`hmac.compare_digest`) with the stored hash. The password itself is never stored or logged.
+3. A wrong password adds 1 to `failed_attempts`; at 5 the account is locked for 15 minutes (`locked_until`).
+   Even the right password is refused while locked. An admin can unlock it.
+4. Unknown user, wrong password and missing credential all give the same message, "invalid username or
+   password", and an unknown user costs the same hashing time, so an attacker cannot discover valid usernames.
+5. Only after a successful login is the authorizer installed with that user's role and department.
+
+`manage_users.py init` gives every account a strong random password and stores the hashes; the passwords go to
+`user_credentials.json` (git-ignored, not in the zip) so the team can hand them out. `library_portal.py` is the
+interactive sign-in console. The Metabase accounts are created with the same usernames and passwords.
+
+## 5. Encryption
 * **In transit**: all MySQL accounts are created `REQUIRE SSL`; dashboards and analysts connect over TLS.
 * **At rest (database)**: `ALTER DATABASE library_dw DEFAULT ENCRYPTION='Y'`. Every InnoDB table is encrypted with
   a master key held in the keyring component (not in the data directory).
@@ -66,24 +81,25 @@ database engine, after parsing. Sub-queries, aliases or views cannot bypass it (
   comes from `LIBDW_BACKUP_KEY` / a key vault, never stored next to the backups. A SHA-256 checksum of the file and
   of the content detects tampering (restore test 3).
 
-## 5. Audit logging
-`sec_audit_log` records: time, user, role, action (LOGIN, QUERY, DENIED, REVEAL, ETL, BACKUP, RESTORE), object,
+## 6. Audit logging
+`sec_audit_log` records: time, user, role, action (LOGIN, QUERY, DENIED, REVEAL, PASSWORD, UNLOCK, ETL, BACKUP,
+RESTORE), object,
 statement, rows returned, and outcome. It is written through a separate connection, so a denied query is still
 logged. Analysts and department heads cannot read the log; admins review it weekly. Latest entries:
 | audit_id | event_time | username | role_name | action | outcome | rows_returned |
 |---|---|---|---|---|---|---|
-| 36 | 2026-12-12 20:25:15 | backup_service | admin | RESTORE | ALLOWED |  |
-| 35 | 2026-12-12 20:25:13 | backup_service | admin | BACKUP | ALLOWED |  |
-| 34 | 2026-12-12 20:25:11 | backup_service | admin | BACKUP | ALLOWED |  |
-| 33 | 2026-12-12 20:25:09 | intruder |  | LOGIN | DENIED |  |
-| 32 | 2026-12-12 20:25:09 | lib_analyst | analyst | DENIED | DENIED | 0.0 |
-| 31 | 2026-12-12 20:25:09 | lib_analyst | analyst | LOGIN | ALLOWED |  |
-| 30 | 2026-12-12 20:25:09 | dw_admin | admin | REVEAL | ALLOWED | 1.0 |
-| 29 | 2026-12-12 20:25:09 | dw_admin | admin | LOGIN | ALLOWED |  |
-| 28 | 2026-12-12 20:25:09 | dw_admin | admin | QUERY | ALLOWED | 4.0 |
-| 27 | 2026-12-12 20:25:09 | dw_admin | admin | LOGIN | ALLOWED |  |
+| 51 | 2026-12-18 21:51:16 | backup_service | admin | RESTORE | ALLOWED |  |
+| 50 | 2026-12-18 21:51:13 | backup_service | admin | BACKUP | ALLOWED |  |
+| 49 | 2026-12-18 21:51:07 | backup_service | admin | BACKUP | ALLOWED |  |
+| 48 | 2026-12-18 21:51:03 | lib_analyst | analyst | DENIED | DENIED | 0.0 |
+| 47 | 2026-12-18 21:51:03 | lib_analyst | analyst | LOGIN | ALLOWED |  |
+| 46 | 2026-12-18 21:51:02 | head_eng | dept_head | LOGIN | ALLOWED |  |
+| 45 | 2026-12-18 21:51:01 | dw_admin | admin | UNLOCK | ALLOWED | 1.0 |
+| 44 | 2026-12-18 21:51:01 | dw_admin | admin | LOGIN | ALLOWED |  |
+| 43 | 2026-12-18 21:50:59 | head_eng | dept_head | LOGIN | DENIED |  |
+| 42 | 2026-12-18 21:50:59 | head_eng | dept_head | LOGIN | DENIED |  |
 
-## 6. Test evidence (security_demo.py)
+## 7. Test evidence (security_demo.py)
 
 ```
 SECURITY TEST RESULTS - Library DW (SQLite prototype, engine-level authorizer)
@@ -106,7 +122,7 @@ SECURITY TEST RESULTS - Library DW (SQLite prototype, engine-level authorizer)
 
 [PASS] lib_analyst  Analyst tries to delete fact rows (read-only role)
         SQL: DELETE FROM fact_book_loan WHERE loan_key = 1
-        expected DENIED, got DENIED: lib_analyst (analyst): write action 9 on fact_book_loan
+        expected DENIED, got DENIED: lib_analyst (analyst): DELETE on fact_book_loan (read-only role)
 
 [PASS] lib_analyst  Analyst tries to read the audit log
         SQL: SELECT * FROM sec_audit_log
@@ -138,7 +154,7 @@ SECURITY TEST RESULTS - Library DW (SQLite prototype, engine-level authorizer)
 
 [PASS] dw_admin     Admin reads the audit log
         SQL: SELECT action, outcome, COUNT(*) FROM sec_audit_log GROUP BY action, outcome
-        expected ALLOWED, got ALLOWED: 4 rows; first: [('DENIED', 'DENIED', 6), ('ETL', 'ALLOWED', 2)]
+        expected ALLOWED, got ALLOWED: 5 rows; first: [('DENIED', 'DENIED', 6), ('ETL', 'ALLOWED', 2)]
 
 [PASS] dw_admin     reveal_student(1) - unmask a pseudonymised student
         expected ALLOWED, got ALLOWED: student_key 1 -> STU-****001 (shown masked here)
@@ -147,12 +163,12 @@ SECURITY TEST RESULTS - Library DW (SQLite prototype, engine-level authorizer)
         expected DENIED, got DENIED: only admin may reveal student identities
 
 [PASS] intruder     unknown user cannot open a session (LOGIN DENIED audited)
+        denied: invalid username or password
 
-RESULT: 16/16 scenarios behaved as the policy requires
-
+[PASS] lib_analyst  correct username + wrong password is refused
 ```
 
-## 7. Security policy summary
+## 8. Security policy summary
 1. Least privilege: every person gets the lowest role that covers their work.
 2. No personal identifier leaves the warehouse in clear text. Reports are aggregated or use masked IDs.
 3. All connections are encrypted. The database and its backups are encrypted at rest, with keys stored separately.
